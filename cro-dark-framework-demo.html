@@ -560,6 +560,64 @@
       white-space: nowrap;
     }
 
+    /* Pack Offer Band & Pre-Launch Modal */
+    .pack-band {
+      background: linear-gradient(135deg, rgba(200, 101, 250, 0.14) 0%, #11131B 65%);
+      border: 1.5px solid rgba(200, 101, 250, 0.48);
+      border-radius: 22px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .pack-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      color: #D1D5DB;
+    }
+    .pack-list li::before { content: "✓ "; color: var(--cro-green); font-weight: 800; }
+    .pack-cta-box {
+      background: #0D0F16;
+      border: 1px solid var(--cro-border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pack-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pack-modal-bg.is-open { display: flex; }
+    .pack-modal {
+      width: 100%;
+      max-width: 440px;
+      background: #14161E;
+      border: 1.5px solid rgba(200, 101, 250, 0.5);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    @media (max-width: 900px) {
+      .pack-band { grid-template-columns: 1fr; padding: 22px; }
+      .pack-list { grid-template-columns: 1fr; }
+    }
+
     /* Toast */
     .tv-toast {
       position: fixed;
@@ -626,7 +684,7 @@
       <button type="button" class="bp-btn" id="bp-toggle">Blueprint X-Ray: OFF</button>
     </div>
     <div class="bp-actions">
-      <a href="https://buy.stripe.com/REPLACE_WITH_YOUR_LINK" target="_blank" rel="noopener" class="bp-btn bp-btn--stripe">Get This OS 2.0 Section Pack ($49)</a>
+      <a href="https://buy.stripe.com/REPLACE_WITH_YOUR_LINK" data-stripe-pack-cta="darkcro-v1" target="_blank" rel="noopener" class="bp-btn bp-btn--stripe">Get DarkCRO OS 2.0 Pack ($49)</a>
       <a href="mailto:hualei1205@gmail.com?subject=Custom%20Shopify%20CRO%20Inquiry" class="bp-btn bp-btn--custom">Need Custom Store CRO?</a>
     </div>
   </div>
@@ -1033,6 +1091,31 @@
     </div>
   </section>
 
+  <!-- DarkCRO Section Pack Offer Band -->
+  <section class="cro-shell" style="background:#161820;" id="cro-pack-offer">
+    <div class="cro-inner">
+      <div class="pack-band">
+        <div>
+          <div class="cro-eyebrow">READY FOR YOUR SHOPIFY STORE</div>
+          <h2 class="cro-h2" style="font-size:clamp(24px,2.8vw,34px);">Deploy <span>DarkCRO OS 2.0 Section Pack</span> in Minutes</h2>
+          <p class="cro-sub" style="font-size:14.5px;">Package: <code style="color:#E9D5FF;">DarkCRO_OS2_Section_Pack_v1.0.zip</code> — works cleanly across Dawn, Refresh, Impact, Prestige &amp; any OS 2.0 theme without touching <code style="color:#E9D5FF;">theme.liquid</code>.</p>
+          <ul class="pack-list">
+            <li>12 Zero-Invasion Dark CRO Sections</li>
+            <li>3 Theme-Agnostic Liquid Snippets</li>
+            <li>product.cro-dark-framework.json + 3 Presets</li>
+            <li>English Install &amp; Multi-Product PDF Guide</li>
+          </ul>
+        </div>
+        <div class="pack-cta-box">
+          <span style="font-size:11.5px;font-weight:800;color:var(--cro-accent);letter-spacing:0.08em;">ONE-TIME LICENSE · INSTANT ZIP</span>
+          <strong style="font-size:32px;line-height:1;">$49 <span style="font-size:14px;color:#9CA3AF;font-weight:500;">USD</span></strong>
+          <a href="https://buy.stripe.com/REPLACE_WITH_YOUR_LINK" data-stripe-pack-cta="darkcro-v1" target="_blank" rel="noopener" class="atc-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">Buy DarkCRO Pack ($49) →</a>
+          <a href="mailto:hualei1205@gmail.com?subject=Custom%20Shopify%20CRO%20Inquiry" style="font-size:12.5px;color:#D8B4FE;text-decoration:none;font-weight:600;">Need a bespoke store build? Request Custom CRO →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Section 13: Newsletter & Footer -->
   <footer class="cro-shell" style="background:#14161C;" data-bp-section="cro-dk-vip-newsletter">
     <span class="bp-tag">Section 13 · cro-dk-vip-newsletter.liquid</span>
@@ -1058,7 +1141,50 @@
 
   <div class="tv-toast" id="tv-toast"></div>
 
+  <!-- Graceful Pre-Launch Modal when Stripe Link Placeholder is active -->
+  <div class="pack-modal-bg" id="pack-modal-bg" role="dialog" aria-modal="true" aria-labelledby="pack-modal-title">
+    <div class="pack-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:11px;font-weight:800;color:var(--cro-accent);letter-spacing:0.08em;">DARKCRO_OS2_SECTION_PACK_V1.0.ZIP · $49</span>
+        <button type="button" id="pack-modal-close" style="background:transparent;border:1px solid var(--cro-border);color:#FFF;border-radius:8px;padding:3px 9px;cursor:pointer;">✕</button>
+      </div>
+      <h3 id="pack-modal-title" style="margin:0 0 8px;font-size:19px;">Checkout Link Opening Shortly</h3>
+      <p style="margin:0 0 16px;font-size:13.5px;color:#CBD5E1;line-height:1.55;">
+        Direct Stripe Checkout for <strong>DarkCRO_OS2_Section_Pack_v1.0.zip</strong> ($49 — 12 zero-invasion Shopify OS 2.0 sections, 3 snippets, 4 JSON templates &amp; English Install PDF) is finalizing. Email directly for instant manual delivery or custom CRO inquiry:
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="mailto:hualei1205@gmail.com?subject=DarkCRO_OS2_Section_Pack_v1.0%20(%2449)%20Instant%20Purchase" class="atc-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">Email hualei1205@gmail.com for Pack ($49)</a>
+        <a href="mailto:hualei1205@gmail.com?subject=Custom%20Shopify%20CRO%20Inquiry" class="bp-btn bp-btn--custom" style="text-align:center;padding:10px 14px;">Inquire About Custom Store CRO</a>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // === STRIPE PAYMENT LINK CONFIG (10-second swap: replace URL below or replace all data-stripe-pack-cta hrefs) ===
+    var DARKCRO_STRIPE_URL = 'https://buy.stripe.com/REPLACE_WITH_YOUR_LINK';
+
+    (function() {
+      var packLinks = document.querySelectorAll('[data-stripe-pack-cta="darkcro-v1"]');
+      var modalBg = document.getElementById('pack-modal-bg');
+      var modalClose = document.getElementById('pack-modal-close');
+      packLinks.forEach(function(el) {
+        if (DARKCRO_STRIPE_URL.indexOf('REPLACE_WITH_YOUR_LINK') === -1) {
+          el.setAttribute('href', DARKCRO_STRIPE_URL);
+        }
+        el.addEventListener('click', function(e) {
+          var href = el.getAttribute('href') || '';
+          if (href.indexOf('REPLACE_WITH_YOUR_LINK') !== -1) {
+            e.preventDefault();
+            if (modalBg) modalBg.classList.add('is-open');
+          }
+        });
+      });
+      if (modalClose && modalBg) {
+        modalClose.addEventListener('click', function() { modalBg.classList.remove('is-open'); });
+        modalBg.addEventListener('click', function(e) { if (e.target === modalBg) modalBg.classList.remove('is-open'); });
+      }
+    })();
+
     function showToast(msg) {
       var t = document.getElementById('tv-toast');
       t.textContent = msg;
