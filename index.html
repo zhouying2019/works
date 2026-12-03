@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zhouying Li (李宙应) — Interactive UI/UX &amp; Shopify Front-End Engineer</title>
+  <meta name="description" content="Selected interactive UI/UX design systems, zero-invasion Shopify OS 2.0 storefronts, B2B web architectures, and 60fps motion studies by Zhouying Li.">
+  <link rel="canonical" href="https://zhouying2019.github.io/works/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #12151D;
+      --surface-2: #171B26;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(200, 101, 250, 0.45);
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #C865FA;
+      --emerald: #34D399;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip;
+      background:
+        radial-gradient(75% 45% at 50% 0%, rgba(200, 101, 250, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .display {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 13, 18, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(200, 101, 250, 0.75);
+      flex-shrink: 0;
+    }
+    .brand small {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .hdr-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .hdr-cta:hover {
+      border-color: var(--accent);
+      background: rgba(200, 101, 250, 0.14);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 54px;
+    }
+    .avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 22px;
+    }
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin: 0 0 18px;
+      max-width: 880px;
+    }
+    .hero h1 span {
+      color: var(--accent);
+    }
+    .hero-lead {
+      font-size: clamp(16px, 1.7vw, 18.5px);
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 28px;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #0B0D12;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(0.95); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.16s ease;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 26px;
+    }
+    .metric-item strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .metric-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    section[id], footer[id] { scroll-margin-top: 84px; }
+    .sec { padding: 56px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin: 0;
+    }
+    .sec-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Works Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+    }
+    .work-thumb {
+      aspect-ratio: 16 / 9.4;
+      background: #0D1017;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .work-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .work-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .work-cat {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .work-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .work-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .work-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .open-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .work-card:hover .open-link { color: var(--accent); }
+
+    /* Motion Craft Interactive Card */
+    .motion-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .ink-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      aspect-ratio: 16 / 10;
+      background: #2C3A42;
+    }
+    .ink-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ink-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .ink-trigger {
+      background: var(--accent);
+      color: #111111;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ink-trigger:hover { filter: brightness(1.06); }
+    .ink-reset {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .cap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .cap-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .cap-card h3 {
+      font-size: 17.5px;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .cap-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 24px;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .foot-links a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .works-grid, .motion-card, .cap-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .brand small { display: none; }
+      .hero { padding: 48px 0 36px; }
+      .sec { padding: 40px 0; }
+      .work-body { padding: 18px; }
+      .motion-card { padding: 20px; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container hdr-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Zhouying Li</span>
+        <small>UI/UX &amp; Shopify Engineer</small>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#selected-work">Selected Work</a>
+        <a href="#craft-motion">Motion Craft</a>
+        <a href="#capabilities">Engineering</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="mailto:hualei1205@gmail.com?subject=Project%20Inquiry" class="hdr-cta">Get in Touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="avail-pill">
+          <span class="avail-dot" aria-hidden="true"></span>
+          <span>Zhouying Li (李宙应) · Interactive UI/UX &amp; Shopify Front-End Engineer</span>
+        </div>
+        <h1>Designing tactile interfaces &amp; <span>high-converting storefronts.</span></h1>
+        <p class="hero-lead">
+          I design and build custom Shopify OS 2.0 modular theme systems, conversion-oriented B2B websites, and 60fps interactive front-end prototypes — engineered with zero-invasion code discipline and verified across desktop &amp; 390px mobile viewports.
+        </p>
+        <div class="hero-actions">
+          <a href="#selected-work" class="btn-primary">Explore Selected Works ↓</a>
+          <a href="mailto:hualei1205@gmail.com?subject=UI%2FUX%20or%20Shopify%20Project" class="btn-secondary">Direct Email</a>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <strong>Zero-Invasion OS 2.0</strong>
+            <span>Isolated Liquid &amp; JSON modules, zero theme.liquid edits</span>
+          </div>
+          <div class="metric-item">
+            <strong>Desktop + 390px QA</strong>
+            <span>Pixel-checked sticky layouts &amp; overflow-x: clip safety</span>
+          </div>
+          <div class="metric-item">
+            <strong>60fps Micro-Motion</strong>
+            <span>Bespoke SVG &amp; Canvas interaction craftsmanship</span>
+          </div>
+          <div class="metric-item">
+            <strong>Semantic B2B Schema</strong>
+            <span>Clean DOM hierarchy &amp; Rank Math JSON-LD ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected 4 Live Works -->
+    <section class="sec" id="selected-work">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Selected Works (04 Live Interactive Builds)</div>
+            <h2 class="sec-title">Storefront Systems, Product Design &amp; B2B Web</h2>
+          </div>
+          <p class="sec-note">Click any project to open the live interactive prototype.</p>
+        </div>
+
+        <div class="works-grid">
+          <!-- Work 1 -->
+          <a href="./cro-dark-framework-demo.html" class="work-card">
+            <div class="work-thumb">
+              <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="640" height="376" fill="#0B0D12"/>
+                <rect x="34" y="34" width="250" height="308" rx="18" fill="#14161E" stroke="rgba(255,255,255,0.12)"/>
+                <circle cx="159" cy="188" r="64" fill="none" stroke="#C865FA" stroke-width="4"/>
+                <text x="159" y="185" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">140W</text>
+                <text x="159" y="207" text-anchor="middle" fill="#C865FA" font-size="11" font-weight="700">CORE X1</text>
+                <rect x="312" y="42" width="290" height="22" rx="6" fill="rgba(200,101,250,0.15)" stroke="rgba(200,101,250,0.4)"/>
+                <rect x="312" y="84" width="260" height="26" rx="6" fill="#FFFFFF" fill-opacity="0.9"/>
+                <rect x="312" y="122" width="180" height="14" rx="4" fill="#94A3B8" fill-opacity="0.4"/>
+                <rect x="312" y="156" width="290" height="52" rx="10" fill="#171B26" stroke="#C865FA"/>
+                <rect x="312" y="222" width="290" height="44" rx="10" fill="#C865FA"/>
+                <rect x="312" y="282" width="290" height="40" rx="10" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)"/>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">Shopify OS 2.0 · Dark-Mode CRO System</div>
+                <h3 class="work-title">TerraVolt™ Core X1 — Modular Product Architecture</h3>
+                <p class="work-desc">12-section dark-mode Shopify OS 2.0 product framework with sticky desktop gallery, single-row 390px payment badges, comparison matrix, and third-party @app slot passthrough.</p>
+              </div>
+              <div class="work-foot">
+                <div class="tags">
+                  <span class="tag">Liquid / JSON</span>
+                  <span class="tag">390px QA</span>
+                  <span class="tag">Dark UI</span>
+                </div>
+                <span class="open-link">Open Live Demo →</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Work 2 -->
+          <a href="./sports-hub-ui.html" class="work-card">
+            <div class="work-thumb">
+              <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="640" height="376" fill="#080B11"/>
+                <rect x="30" y="28" width="580" height="44" rx="10" fill="#101521" stroke="rgba(255,255,255,0.08)"/>
+                <circle cx="58" cy="50" r="8" fill="#CCFF00"/>
+                <rect x="78" y="44" width="110" height="12" rx="4" fill="#F8FAFC"/>
+                <rect x="520" y="38" width="70" height="24" rx="12" fill="#CCFF00"/>
+                <rect x="30" y="92" width="280" height="120" rx="14" fill="#141B29" stroke="rgba(255,255,255,0.1)"/>
+                <rect x="330" y="92" width="280" height="120" rx="14" fill="#141B29" stroke="rgba(204,255,0,0.35)"/>
+                <text x="52" y="132" fill="#FF3B30" font-size="11" font-weight="800">● LIVE Q4</text>
+                <text x="52" y="168" fill="#FFFFFF" font-size="24" font-weight="800">112 : 108</text>
+                <text x="352" y="132" fill="#CCFF00" font-size="11" font-weight="800">MATCH CENTER</text>
+                <text x="352" y="168" fill="#FFFFFF" font-size="24" font-weight="800">DUAL THEME</text>
+                <rect x="30" y="232" width="580" height="114" rx="14" fill="#101521" stroke="rgba(255,255,255,0.08)"/>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">Interactive UI/UX · Sports Data Portal</div>
+                <h3 class="work-title">APEX COURT — Live Scoreboard &amp; Dual-Theme Hub</h3>
+                <p class="work-desc">Editorial sports portal prototype featuring instant dark/light mode switching, live match center telemetry, tabular-nums box scores, and crisp typographic hierarchy.</p>
+              </div>
+              <div class="work-foot">
+                <div class="tags">
+                  <span class="tag">Design System</span>
+                  <span class="tag">Dual Theme</span>
+                  <span class="tag">Data UI</span>
+                </div>
+                <span class="open-link">Open Live Demo →</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Work 3 -->
+          <a href="./shopify-auto-cro.html" class="work-card">
+            <div class="work-thumb">
+              <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="640" height="376" fill="#0B0D10"/>
+                <rect x="32" y="34" width="265" height="308" rx="16" fill="#14181F" stroke="rgba(245,158,11,0.35)"/>
+                <polygon points="80,220 260,130 260,260" fill="rgba(245,158,11,0.22)"/>
+                <line x1="65" y1="210" x2="265" y2="210" stroke="#F59E0B" stroke-width="3"/>
+                <text x="164" y="295" text-anchor="middle" fill="#FDE68A" font-size="12" font-weight="700">SAE / DOT CUTOFF</text>
+                <rect x="320" y="42" width="286" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.9"/>
+                <rect x="320" y="86" width="220" height="16" rx="4" fill="#9CA3AF" fill-opacity="0.4"/>
+                <rect x="320" y="124" width="286" height="84" rx="12" fill="#14181F" stroke="rgba(255,255,255,0.12)"/>
+                <rect x="320" y="226" width="286" height="46" rx="10" fill="#F59E0B"/>
+                <rect x="320" y="290" width="286" height="44" rx="10" fill="#14181F" stroke="rgba(255,255,255,0.12)"/>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">DTC Automotive · Storefront CRO Redesign</div>
+                <h3 class="work-title">TrailForge™ — North America Auto-Parts Landing</h3>
+                <p class="work-desc">High-contrast DTC automotive lighting product page engineered around vehicle fitment reassurance, dual-mode amber/white optical proof, and zero-splice trust calls.</p>
+              </div>
+              <div class="work-foot">
+                <div class="tags">
+                  <span class="tag">Automotive DTC</span>
+                  <span class="tag">CRO Redesign</span>
+                  <span class="tag">Responsive</span>
+                </div>
+                <span class="open-link">Open Live Demo →</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Work 4 -->
+          <a href="./industrial-valve-b2b.html" class="work-card">
+            <div class="work-thumb">
+              <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="640" height="376" fill="#0F172A"/>
+                <rect x="30" y="30" width="580" height="316" rx="16" fill="#162033" stroke="rgba(255,255,255,0.10)"/>
+                <rect x="54" y="56" width="120" height="20" rx="999" fill="rgba(251,191,36,0.18)" stroke="rgba(251,191,36,0.5)"/>
+                <text x="114" y="70" text-anchor="middle" fill="#FBBF24" font-size="10" font-weight="800">API 6D / ISO 9001</text>
+                <rect x="54" y="96" width="320" height="24" rx="5" fill="#F8FAFC"/>
+                <rect x="54" y="134" width="260" height="14" rx="4" fill="#94A3B8" fill-opacity="0.45"/>
+                <rect x="54" y="172" width="532" height="142" rx="12" fill="#0B1120" stroke="rgba(255,255,255,0.08)"/>
+                <line x1="54" y1="216" x2="586" y2="216" stroke="rgba(255,255,255,0.08)"/>
+                <line x1="54" y1="262" x2="586" y2="262" stroke="rgba(255,255,255,0.08)"/>
+                <rect x="440" y="58" width="146" height="34" rx="8" fill="#FBBF24"/>
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-cat">B2B Industrial Export · Brand &amp; Spec Architecture</div>
+                <h3 class="work-title">ApexFlow — Valve Engineering &amp; RFQ Catalog</h3>
+                <p class="work-desc">Export-grade B2B manufacturing site built to GeneratePress + GenerateBlocks + ACF standards, complete with interactive technical datasheets and Rank Math JSON-LD @graph schema.</p>
+              </div>
+              <div class="work-foot">
+                <div class="tags">
+                  <span class="tag">B2B Export</span>
+                  <span class="tag">JSON-LD Schema</span>
+                  <span class="tag">Spec Matrix</span>
+                </div>
+                <span class="open-link">Open Live Demo →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eastern Ink-Bloom Motion Craft Study -->
+    <section class="sec" id="craft-motion">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Motion &amp; Visual Craft Study</div>
+            <h2 class="sec-title">东方水墨极简互动动效 · 0.8s Ink-Bloom Transition</h2>
+          </div>
+          <p class="sec-note">Pure front-end SVG turbulence shader + deterministic cubic-bezier motion.</p>
+        </div>
+
+        <div class="motion-card">
+          <div class="ink-stage" id="ink-stage">
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Song-style ink bloom preview">
+              <defs>
+                <linearGradient id="pfRiver" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#222E35"/>
+                  <stop offset="55%" stop-color="#2C3A42"/>
+                  <stop offset="100%" stop-color="#5F747D"/>
+                </linearGradient>
+                <linearGradient id="pfWarm" x1="0" y1="0" x2="0.2" y2="1">
+                  <stop offset="0%" stop-color="#E5D4B8"/>
+                  <stop offset="50%" stop-color="#D8C3A5"/>
+                  <stop offset="100%" stop-color="#8C6239"/>
+                </linearGradient>
+                <filter id="pfInkFilter" x="-30%" y="-30%" width="160%" height="160%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="7" result="turb"/>
+                  <feDisplacementMap in="SourceGraphic" in2="turb" scale="75" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+                  <feGaussianBlur in="disp" stdDeviation="3.5"/>
+                </filter>
+                <mask id="pfMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="400">
+                  <rect width="640" height="400" fill="#000"/>
+                  <g filter="url(#pfInkFilter)">
+                    <path id="pf-mask-path" d="" fill="#FFF"/>
+                  </g>
+                </mask>
+              </defs>
+
+              <!-- Cool Celadon River -->
+              <rect width="640" height="400" fill="url(#pfRiver)"/>
+              <path d="M-10 215 Q130 140 270 195 T540 165 T660 205 L660 400 L-10 400 Z" fill="#1F2A30" opacity="0.72"/>
+              <ellipse cx="320" cy="280" rx="280" ry="26" fill="#96ABB4" opacity="0.18"/>
+              <text x="560" y="72" fill="#DCE5E8" font-size="18" letter-spacing="8" style="writing-mode: vertical-rl; font-family: 'Songti SC', 'STSong', serif;">冷青长河</text>
+
+              <!-- Outer Dark Ink Wash Halo -->
+              <g id="pf-halo-g" filter="url(#pfInkFilter)" opacity="0">
+                <path id="pf-halo-path" d="" fill="#141618"/>
+              </g>
+
+              <!-- Warm Song Courtyard -->
+              <g mask="url(#pfMask)">
+                <rect width="640" height="400" fill="url(#pfWarm)"/>
+                <polygon points="-20,0 240,0 470,400 -20,270" fill="rgba(255,248,232,0.24)"/>
+                <rect x="44" y="24" width="552" height="352" fill="none" stroke="rgba(140,98,57,0.34)" stroke-width="1"/>
+                <path d="M640 315 Q520 330 430 290 Q365 262 315 276" stroke="#5C3D22" stroke-opacity="0.55" stroke-width="2.4" fill="none"/>
+                <circle cx="412" cy="264" r="4" fill="#9E3B2E" opacity="0.78"/>
+                <text x="536" y="72" fill="#3B2714" font-size="34" letter-spacing="10" style="writing-mode: vertical-rl; font-family: 'Songti SC', 'STSong', serif;">清欢</text>
+                <text x="478" y="96" fill="#5A3E24" font-size="16" letter-spacing="6" style="writing-mode: vertical-rl; font-family: 'Songti SC', 'STSong', serif;">纸上烟岚散 · 暖阳入宋庭</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="sec-kicker">Interactive Shader &amp; Motion</div>
+            <h3 style="font-size:24px;margin:0 0 10px;letter-spacing:-0.02em;">Song-Style Capillary Ink-Bloom Study</h3>
+            <p style="font-size:14.5px;color:var(--muted);margin:0;">
+              Built for luxury cultural &amp; lifestyle brands requiring tactile Eastern aesthetics at 60fps. Combines multi-octave SVG <code style="color:#E9D5FF;">feTurbulence</code> displacement with a <code style="color:#E9D5FF;">cubic-bezier(0.22, 1, 0.36, 1)</code> organic ink rim to transition seamlessly from cool celadon slate (<code style="color:#E9D5FF;">#2C3A42</code>) into sunlit xuan-paper courtyard tones (<code style="color:#E9D5FF;">#D8C3A5</code>).
+            </p>
+
+            <div class="ink-controls">
+              <button type="button" class="ink-trigger" id="ink-play-btn">Trigger 0.8s Ink Bloom</button>
+              <button type="button" class="ink-reset" id="ink-reset-btn">Reset to Celadon River</button>
+            </div>
+
+            <div class="spec-pills">
+              <span class="tag">60fps SVG Displacement</span>
+              <span class="tag">Zero Heavy Video Assets</span>
+              <span class="tag">Songti Vertical Layout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="sec" id="capabilities">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Engineering Discipline</div>
+            <h2 class="sec-title">How Every Build Ships</h2>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-num">01 / SHOPIFY OS 2.0</div>
+            <h3>Zero-Invasion Modular Architecture</h3>
+            <p>All custom sections and snippets live under isolated namespaces. Your live theme.liquid, Header, Footer, and installed @app widgets stay completely untouched.</p>
+          </div>
+          <div class="cap-card">
+            <div class="cap-num">02 / VISUAL QA</div>
+            <h3>Desktop &amp; 390px Mobile Verified</h3>
+            <p>Every layout is stress-tested on 1440px desktop and 390px mobile viewports for zero horizontal overflow, crisp dark-mode contrast, and sticky column safety.</p>
+          </div>
+          <div class="cap-card">
+            <div class="cap-num">03 / B2B &amp; UI SYSTEMS</div>
+            <h3>Reusable Frameworks &amp; Clean Code</h3>
+            <p>Each custom storefront or B2B web build ships with reusable JSON templates, self-serve editing docs, and semantic JSON-LD schema ready for scale.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container foot-inner">
+      <div>
+        <strong style="color:var(--ink);">Zhouying Li (李宙应)</strong> · Interactive UI/UX &amp; Shopify Front-End Engineer
+      </div>
+      <div class="foot-links">
+        <a href="mailto:hualei1205@gmail.com">hualei1205@gmail.com</a>
+        <a href="https://github.com/zhouying2019" target="_blank" rel="noopener">GitHub @zhouying2019</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var maskPath = document.getElementById('pf-mask-path');
+      var haloPath = document.getElementById('pf-halo-path');
+      var haloG = document.getElementById('pf-halo-g');
+      var playBtn = document.getElementById('ink-play-btn');
+      var resetBtn = document.getElementById('ink-reset-btn');
+      var raf = null;
+
+      function easeOutInk(x) {
+        return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+      }
+
+      function blob(cx, cy, r, phase) {
+        var pts = 28;
+        var d = '';
+        for (var i = 0; i < pts; i++) {
+          var a = (i / pts) * Math.PI * 2;
+          var lobe = Math.sin(a * 3 + phase) * 0.14 + Math.cos(a * 5 - phase) * 0.08;
+          var rx = r * (1 + lobe) * 1.15;
+          var ry = r * (1 + lobe) * 0.85;
+          var x = cx + Math.cos(a) * rx;
+          var y = cy + Math.sin(a) * ry;
+          d += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+        }
+        return d + ' Z';
+      }
+
+      function renderBloom(progress) {
+        if (progress <= 0) {
+          maskPath.setAttribute('d', '');
+          haloG.setAttribute('opacity', '0');
+          return;
+        }
+        var p = easeOutInk(progress);
+        var maxR = 460;
+        var hr = 18 + p * maxR * 1.1;
+        var mr = Math.max(0, p - 0.04) * maxR;
+        haloPath.setAttribute('d', blob(320, 200, hr, p * 1.8));
+        haloG.setAttribute('opacity', progress < 0.78 ? '0.9' : String(Math.max(0, 0.9 * (1 - (progress - 0.78) / 0.22))));
+        maskPath.setAttribute('d', mr > 2 ? blob(320, 200, mr, p * 1.8) : '');
+      }
+
+      function play() {
+        if (raf) cancelAnimationFrame(raf);
+        var start = performance.now();
+        var dur = 800;
+        function step(now) {
+          var prog = Math.min(1, (now - start) / dur);
+          renderBloom(prog);
+          if (prog < 1) raf = requestAnimationFrame(step);
+        }
+        raf = requestAnimationFrame(step);
+      }
+
+      playBtn.addEventListener('click', play);
+      resetBtn.addEventListener('click', function() {
+        if (raf) cancelAnimationFrame(raf);
+        renderBloom(0);
+      });
+
+      // Show mid-bloom freeze frame on initial load so both cool celadon & warm courtyard are visible
+      renderBloom(0.11);
+    })();
+  </script>
+</body>
+</html>

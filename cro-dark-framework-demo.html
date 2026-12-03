@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TerraVolt™ Core X1 — Dark-Mode High-CRO Shopify OS 2.0 Showcase</title>
+  <meta name="description" content="Sanitized interactive Shopify OS 2.0 Dark-Mode High-CRO Section Pack showcase featuring TerraVolt Core X1 140W Magnetic GaN Power Pod.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cro-bg: #202020;
+      --cro-deep: #0B0D12;
+      --cro-surface: #14161C;
+      --cro-border: rgba(255, 255, 255, 0.12);
+      --cro-text: #FFFFFF;
+      --cro-muted: #B4BAC4;
+      --cro-accent: #C865FA;
+      --cro-green: #34D399;
+      --cro-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip;
+      background: var(--cro-bg);
+      color: var(--cro-text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    button, input, select { font-family: inherit; }
+    a { color: inherit; }
+
+    /* Blueprint Bar */
+    .bp-bar {
+      background: #090A0F;
+      border-bottom: 1px solid rgba(200, 101, 250, 0.32);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #D1D5DB;
+    }
+    .bp-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bp-badge {
+      background: rgba(200, 101, 250, 0.18);
+      border: 1px solid var(--cro-accent);
+      color: #F5D0FE;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .bp-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bp-btn {
+      background: #181B24;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: filter 0.15s ease, border-color 0.15s ease;
+    }
+    .bp-btn:hover { border-color: var(--cro-accent); }
+    .bp-btn.is-on { background: var(--cro-accent); color: #111111; border-color: var(--cro-accent); }
+    .bp-btn--stripe {
+      background: var(--cro-accent);
+      border-color: var(--cro-accent);
+      color: #111111;
+      font-weight: 800;
+    }
+    .bp-btn--stripe:hover { filter: brightness(1.07); }
+    .bp-btn--custom {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(200, 101, 250, 0.45);
+      color: #F5D0FE;
+    }
+
+    /* Blueprint X-Ray Overlay Tags */
+    [data-bp-section] { position: relative; }
+    .bp-tag {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      z-index: 25;
+      background: rgba(11, 13, 18, 0.92);
+      border: 1px solid var(--cro-accent);
+      color: #F5D0FE;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    body.is-blueprint [data-bp-section] { outline: 1px dashed rgba(200, 101, 250, 0.45); outline-offset: -4px; }
+    body.is-blueprint .bp-tag { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Promo & Sticky Header */
+    .tv-topbar {
+      background: #14161C;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 7px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #F3F4F6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tv-topbar strong { color: var(--cro-accent); }
+
+    .tv-header {
+      background: rgba(10, 11, 15, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tv-brand { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .tv-brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cro-accent); box-shadow: 0 0 12px var(--cro-accent); }
+    .tv-nav { display: flex; gap: 24px; font-size: 13.5px; font-weight: 600; color: #D1D5DB; }
+    .tv-nav a { text-decoration: none; transition: color 0.15s ease; }
+    .tv-nav a:hover { color: var(--cro-accent); }
+    .tv-hdr-cta {
+      background: var(--cro-accent);
+      color: #111111;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .tv-mob-menu { display: none; background: #14161C; border: 1px solid var(--cro-border); color: #FFF; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+
+    /* Shared Section Wrapper */
+    .cro-shell { width: 100%; padding: 64px 24px; }
+    .cro-inner { max-width: 1240px; margin: 0 auto; }
+    .cro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cro-accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .cro-eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cro-accent);
+      box-shadow: 0 0 0 4px rgba(200, 101, 250, 0.22);
+    }
+    .cro-h2 {
+      font-size: clamp(30px, 3.4vw, 44px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .cro-h2 span { color: var(--cro-accent); }
+    .cro-sub { color: #D1D5DB; font-size: 15px; margin: 0; }
+
+    /* Scroll Reveal */
+    [data-cro-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.7s var(--cro-ease), transform 0.7s var(--cro-ease);
+      transition-delay: calc(var(--cro-i, 0) * 75ms);
+    }
+    [data-cro-reveal="scale"] { transform: scale(0.75); }
+    [data-cro-reveal].is-in { opacity: 1; transform: none; }
+
+    /* Section 02: Hero */
+    .hero-shell { padding: 36px 24px 56px; background: #202020; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 44px; align-items: start; }
+    @media (min-width: 901px) {
+      .hero-gallery-col { position: sticky; top: 20px; align-self: start; }
+    }
+    .hero-main-media {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0E1016;
+      border: 1px solid var(--cro-border);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+    .hero-main-media svg { width: 100%; height: 100%; display: block; }
+    .hero-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .hero-thumb {
+      padding: 0;
+      background: #14161C;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: all 0.2s ease;
+    }
+    .hero-thumb.is-active { opacity: 1; border-color: var(--cro-accent); box-shadow: 0 0 0 2px rgba(200, 101, 250, 0.28); }
+    .hero-thumb svg { width: 100%; height: 100%; display: block; }
+
+    .hero-stack { display: flex; flex-direction: column; gap: 12px; }
+    .hero-cd-bar {
+      background: #181A20;
+      border: 1px solid rgba(200, 101, 250, 0.45);
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-cd-bar strong { color: var(--cro-accent); }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #14161C;
+      border: 1px solid var(--cro-border);
+      border-radius: 999px;
+      padding: 4px 13px 4px 6px;
+      font-size: 12px;
+      color: #E5E7EB;
+      width: fit-content;
+    }
+    .av-group { display: inline-flex; }
+    .av {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #14161C;
+      color: #FFF;
+    }
+    .av + .av { margin-left: -8px; }
+    h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; margin: 2px 0 0; }
+    .price-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .price-now { font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .price-was { font-size: 16px; color: #9CA3AF; text-decoration: line-through; }
+    .save-tag { background: rgba(200, 101, 250, 0.16); border: 1px solid var(--cro-accent); color: var(--cro-accent); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .hero-lead { font-size: 15px; color: #C4C9D4; line-height: 1.58; margin: 0; }
+
+    .pills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hpill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #14161C;
+      border: 1px solid var(--cro-border);
+      color: #F3F4F6;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .checks { display: flex; flex-direction: column; gap: 8px; }
+    .chk { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 500; color: #F3F4F6; }
+    .chk-dot { width: 20px; height: 20px; border-radius: 50%; background: #00C805; color: #FFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; flex-shrink: 0; }
+
+    .jump-lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .jump-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .jump-grid a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #F3F4F6;
+      background: #14161C;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .jump-grid a:hover { border-color: var(--cro-accent); color: var(--cro-accent); }
+    .jump-m { display: none; }
+
+    .bundle-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-top: 4px; }
+    .bundle-list { display: flex; flex-direction: column; gap: 8px; }
+    .bundle-opt {
+      width: 100%;
+      text-align: left;
+      background: #14161C;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: #FFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .bundle-opt.is-active {
+      border-color: var(--cro-accent);
+      background: rgba(200, 101, 250, 0.12);
+      box-shadow: 0 0 0 1px rgba(200, 101, 250, 0.25);
+    }
+    .bundle-opt strong { display: block; font-size: 14.5px; }
+    .bundle-opt small { display: block; font-size: 12px; color: #9CA3AF; }
+    .bundle-pill { background: var(--cro-accent); color: #111; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+
+    .buy-row { display: flex; gap: 10px; align-items: stretch; }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      background: #14161C;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      height: 50px;
+    }
+    .qty-box button { width: 36px; height: 100%; border: none; background: transparent; color: #FFF; font-size: 16px; cursor: pointer; }
+    .qty-box input { width: 32px; border: none; background: transparent; color: #FFF; text-align: center; font-size: 14px; font-weight: 700; }
+    .atc-btn {
+      flex: 1;
+      height: 50px;
+      border: none;
+      border-radius: 12px;
+      background: var(--cro-accent);
+      color: #111111;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .atc-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .pay-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; }
+    .pay-card { width: 38px; height: 24px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .pay-card svg { width: 38px; height: 24px; display: block; }
+
+    .app-compat-note {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(200, 101, 250, 0.45);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #D8B4FE;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mbg-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: #D1FAE5;
+    }
+    .mbg-banner strong { color: #34D399; }
+
+    .compat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .compat-box { background: #14161C; border: 1px solid var(--cro-border); border-radius: 10px; padding: 9px 10px; text-align: center; }
+    .compat-box strong { display: block; font-size: 12px; }
+    .compat-box span { display: block; font-size: 10.5px; color: #9CA3AF; }
+
+    .acc-list { background: #14161C; border: 1px solid var(--cro-border); border-radius: 14px; overflow: hidden; }
+    .acc-item { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .acc-item:last-child { border-bottom: none; }
+    .acc-item summary { list-style: none; cursor: pointer; padding: 13px 15px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+    .acc-item summary::-webkit-details-marker { display: none; }
+    .acc-body { padding: 0 15px 13px; font-size: 13px; color: #D1D5DB; }
+
+    /* Section 03: Split Showcase */
+    .split-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: center; }
+    .feat-list { display: flex; flex-direction: column; gap: 11px; margin-top: 22px; }
+    .feat-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #141414;
+      color: inherit;
+      cursor: pointer;
+    }
+    .feat-btn.is-active { border-color: var(--cro-accent); background: rgba(200, 101, 250, 0.10); }
+    .feat-ico { flex: 0 0 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); color: var(--cro-accent); display: grid; place-items: center; }
+    .feat-btn.is-active .feat-ico { background: var(--cro-accent); color: #111; }
+    .feat-btn h4 { margin: 0 0 3px; font-size: 15.5px; }
+    .feat-btn p { margin: 0; font-size: 13.5px; color: #B4BAC4; }
+    .telem-card {
+      border-radius: 22px;
+      border: 1px solid var(--cro-border);
+      min-height: 380px;
+      padding: 28px;
+      background: radial-gradient(circle at 22% 18%, rgba(200, 101, 250, 0.22), transparent 55%), linear-gradient(155deg, #161922 0%, #0B0D13 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .telem-pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; background: rgba(200, 101, 250, 0.14); border: 1px solid rgba(200, 101, 250, 0.45); border-radius: 999px; padding: 6px 12px; font-size: 11.5px; font-weight: 700; }
+    .telem-box { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--cro-border); border-radius: 16px; padding: 20px; }
+    .telem-box small { color: var(--cro-accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .telem-box strong { display: block; font-size: 20px; margin-bottom: 6px; }
+    .telem-box p { margin: 0; font-size: 13.5px; color: #D1D5DB; }
+
+    /* Section 04: Comparison */
+    .cmp-wrap { max-width: 940px; margin: 0 auto; }
+    .cmp-head { text-align: center; max-width: 660px; margin: 0 auto 36px; }
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1.1fr 0.95fr 0.95fr;
+      background: var(--cro-surface);
+      border: 1px solid var(--cro-border);
+      border-radius: 20px;
+      overflow: visible;
+    }
+    .cmp-hcell { padding: 20px 14px 16px; border-bottom: 1px solid var(--cro-border); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
+    .cmp-hcell strong { font-size: 14.5px; }
+    .cmp-hcell span { font-size: 12px; color: #B4BAC4; }
+    .cmp-cell { padding: 15px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; font-size: 14px; color: #E5E7EB; }
+    .cmp-cell.is-c { justify-content: center; text-align: center; font-weight: 600; }
+    .cmp-win { background: linear-gradient(180deg, rgba(200, 101, 250, 0.18) 0%, rgba(200, 101, 250, 0.06) 100%); border-left: 2px solid var(--cro-accent); border-right: 2px solid var(--cro-accent); position: relative; }
+    .cmp-win.is-top { border-top: 2px solid var(--cro-accent); border-radius: 16px 16px 0 0; margin-top: -12px; padding-top: 26px; }
+    .cmp-win.is-btm { border-bottom: 2px solid var(--cro-accent); border-radius: 0 0 16px 16px; margin-bottom: -8px; padding-bottom: 20px; }
+    .cmp-pill { position: absolute; top: -11px; background: var(--cro-accent); color: #111; font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .yes-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--cro-accent); color: #111; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Section 05: Architecture Dock */
+    .how-box { max-width: 1180px; margin: 0 auto; border-radius: 24px; border: 1px solid var(--cro-border); background: radial-gradient(75% 65% at 50% 30%, rgba(200, 101, 250, 0.14), #0B0D13 85%); padding: 44px 24px; text-align: center; }
+    .how-stage { max-width: 340px; margin: 24px auto 20px; border-radius: 20px; border: 1px solid var(--cro-border); background: #12151E; aspect-ratio: 4/3; overflow: hidden; }
+    .how-dock { max-width: 660px; margin: 0 auto 14px; background: #141720; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .how-tab { background: transparent; border: none; border-radius: 10px; padding: 10px 8px; cursor: pointer; color: #9CA3AF; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 13px; }
+    .how-tab.is-active { background: #1E2330; color: #FFF; }
+    .how-num { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.28); font-size: 11px; display: grid; place-items: center; flex-shrink: 0; }
+    .how-tab.is-active .how-num { background: var(--cro-accent); border-color: var(--cro-accent); color: #111; font-weight: 800; }
+
+    /* Section 06: Timeline */
+    .tl-wrap { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
+    .tl-media { border-radius: 20px; overflow: hidden; border: 1px solid var(--cro-border); background: #14161C; aspect-ratio: 1/1; }
+    .tl-list { position: relative; list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 28px; }
+    .tl-track { position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; background: rgba(255, 255, 255, 0.14); }
+    .tl-fill { width: 100%; height: var(--tl-fill, 45%); background: linear-gradient(180deg, var(--cro-accent), #DF9CFF); }
+    .tl-item { position: relative; display: flex; gap: 18px; align-items: flex-start; }
+    .tl-dot { flex: 0 0 48px; height: 48px; border-radius: 50%; background: #1C2029; border: 1.5px solid rgba(255, 255, 255, 0.16); color: #9CA3AF; font-weight: 800; font-size: 14px; display: grid; place-items: center; z-index: 1; }
+    .tl-item.is-on .tl-dot { background: var(--cro-accent); border-color: var(--cro-accent); color: #111; box-shadow: 0 0 0 6px rgba(200, 101, 250, 0.16); }
+
+    /* Section 07: Specs Hub */
+    .hub-stage { position: relative; display: grid; grid-template-columns: 1fr 310px 1fr; gap: 24px; align-items: center; margin-top: 28px; }
+    .hub-col { display: flex; flex-direction: column; gap: 14px; }
+    .spec-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--cro-border);
+      border-radius: 18px;
+      padding: 15px 17px;
+      display: flex;
+      gap: 12px;
+      cursor: pointer;
+      color: inherit;
+    }
+    .spec-btn.is-active { background: rgba(200, 101, 250, 0.11); border-color: var(--cro-accent); }
+    .spec-ico { flex: 0 0 32px; height: 32px; border-radius: 8px; background: rgba(255, 255, 255, 0.07); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+    .spec-btn.is-active .spec-ico { background: var(--cro-accent); color: #111; }
+    .spec-btn h4 { margin: 0 0 3px; font-size: 15.5px; }
+    .spec-btn p { margin: 0; font-size: 13px; color: #9CA3AF; }
+    .hub-center-card { border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.16); background: #0D1017; overflow: hidden; aspect-ratio: 3/3.6; }
+
+    /* Section 08 & 09: Video Rail & Use Cases */
+    .vid-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 16px; overflow-x: auto; touch-action: pan-y; scrollbar-width: none; }
+    .vid-card { border-radius: 18px; overflow: hidden; border: 1px solid var(--cro-border); background: #14161C; aspect-ratio: 9/14; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; }
+    .uc-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 16px; overflow-x: auto; touch-action: pan-y; scrollbar-width: none; scroll-snap-type: x mandatory; }
+    .uc-card { border-radius: 22px; min-height: 310px; border: 1px solid var(--cro-border); background: linear-gradient(180deg, #1B1E28 0%, #0D0F14 100%); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; scroll-snap-align: start; }
+    .uc-badge { display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(200, 101, 250, 0.5); color: var(--cro-accent); font-size: 11px; font-weight: 700; }
+
+    /* Section 10: Reviews */
+    .rev-quotes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: 14px; overflow-x: auto; touch-action: pan-y; scrollbar-width: none; margin-bottom: 28px; }
+    .q-card { background: var(--cro-surface); border: 1px solid var(--cro-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .wall-grid { columns: 4 220px; column-gap: 14px; }
+    .wall-card { break-inside: avoid; margin-bottom: 14px; background: var(--cro-surface); border: 1px solid var(--cro-border); border-radius: 14px; overflow: hidden; }
+    .wall-body { padding: 12px 14px; }
+
+    /* Section 11: FAQ */
+    .faq-wrap { max-width: 800px; margin: 0 auto; }
+    .faq-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .faq-pill { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--cro-border); background: #14161C; color: #D4D8DF; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .faq-pill.is-active { background: var(--cro-accent); color: #111; border-color: var(--cro-accent); font-weight: 700; }
+    .faq-box { background: #14151A; border: 1px solid var(--cro-border); border-radius: 20px; padding: 6px 22px; }
+    .faq-item { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item[hidden] { display: none; }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 16px 0; display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    /* Section 12 & 13 */
+    .guar-title { font-size: clamp(36px, 5.5vw, 68px); line-height: 1; letter-spacing: -0.04em; margin: 0 0 14px; }
+    .rel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+    .rel-card { background: var(--cro-surface); border: 1px solid var(--cro-border); border-radius: 16px; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; }
+
+    /* Sticky Bottom Bar */
+    .stk-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(17, 19, 25, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(200, 101, 250, 0.35);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stk-cta {
+      background: var(--cro-accent);
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Toast */
+    .tv-toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 99;
+      background: #14161C;
+      border: 1px solid var(--cro-green);
+      color: #ECFDF5;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 900px) {
+      .tv-nav { display: none; }
+      .tv-mob-menu { display: inline-flex; }
+      .hero-grid, .split-grid, .tl-wrap { grid-template-columns: 1fr; gap: 24px; }
+      .split-grid > div:last-child { order: -1; }
+      .hub-stage { grid-template-columns: 1fr; }
+      .rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .tv-topbar { flex-wrap: wrap; font-size: 11px; padding: 6px 12px; gap: 4px; }
+      .tv-mob-menu { display: none; }
+      .cro-shell { padding: 42px 16px; }
+      .hero-shell { padding: 20px 16px 40px; }
+      .tv-header { padding: 12px 16px; }
+      .pills-row { flex-wrap: nowrap; gap: 5px; }
+      .hpill { flex: 1; min-width: 0; justify-content: center; padding: 7px 4px; font-size: 10.5px; border-radius: 10px; }
+      .jump-d { display: none; }
+      .jump-m { display: inline; }
+      .jump-grid a { font-size: 11px; padding: 5px 8.5px; }
+      .pay-row--hero { flex-wrap: nowrap; gap: 6px; }
+      .pay-row--hero .pay-card, .pay-row--hero .pay-card svg { width: 34px; height: 22px; }
+      .cmp-grid { grid-template-columns: 1.4fr 0.96fr 0.78fr 0.78fr; border-radius: 16px; }
+      .cmp-hcell { padding: 14px 4px 10px; }
+      .cmp-hcell strong { font-size: 10.5px; }
+      .cmp-hcell span { font-size: 9px; }
+      .cmp-pill { font-size: 8px; padding: 2px 6px; top: -10px; }
+      .cmp-cell { padding: 11px 6px; font-size: 11px; }
+      .yes-dot { width: 20px; height: 20px; font-size: 11px; }
+      .how-tab { flex-direction: column; padding: 8px 4px; font-size: 11px; gap: 4px; }
+      .vid-track { grid-auto-columns: calc(50% - 6px); }
+      .uc-track { grid-auto-columns: 78%; }
+      .rev-quotes { grid-auto-columns: 82%; }
+      .wall-grid { columns: 2 140px; column-gap: 10px; }
+      .rel-grid { grid-template-columns: 1fr; }
+      .stk-meta small { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Blueprint & Purchase Dual-CTA Bar -->
+  <div class="bp-bar">
+    <div class="bp-bar-left">
+      <span class="bp-badge">OS 2.0 DEMO</span>
+      <span>Dark-Mode High-CRO Section Pack (12 Modules)</span>
+      <button type="button" class="bp-btn" id="bp-toggle">Blueprint X-Ray: OFF</button>
+    </div>
+    <div class="bp-actions">
+      <a href="https://buy.stripe.com/REPLACE_WITH_YOUR_LINK" target="_blank" rel="noopener" class="bp-btn bp-btn--stripe">Get This OS 2.0 Section Pack ($49)</a>
+      <a href="mailto:hualei1205@gmail.com?subject=Custom%20Shopify%20CRO%20Inquiry" class="bp-btn bp-btn--custom">Need Custom Store CRO?</a>
+    </div>
+  </div>
+
+  <!-- Topbar + Header -->
+  <div class="tv-topbar">
+    <span>LIMITED EXPEDITION DROP · FREE INSURED SHIPPING OVER $99 ·</span>
+    <strong id="top-cd">00:14:59</strong>
+  </div>
+  <header class="tv-header">
+    <a href="#cro-hero" class="tv-brand"><span class="tv-brand-dot"></span>TERRAVOLT™</a>
+    <nav class="tv-nav" aria-label="Primary">
+      <a href="#cro-why">Engineering</a>
+      <a href="#cro-compare">Compare</a>
+      <a href="#cro-specs">Specs</a>
+      <a href="#cro-reviews">Reviews</a>
+      <a href="#cro-faq">FAQ</a>
+    </nav>
+    <a href="#cro-hero" class="tv-hdr-cta">Order Core X1</a>
+    <button type="button" class="tv-mob-menu" onclick="document.getElementById('cro-specs').scrollIntoView({behavior:'smooth'})">Specs</button>
+  </header>
+
+  <!-- Section 02: Product Hero -->
+  <section class="hero-shell" id="cro-hero" data-bp-section="cro-dk-product-hero">
+    <span class="bp-tag">Section 02 · cro-dk-product-hero.liquid (@app Compatible)</span>
+    <div class="cro-inner">
+      <div class="hero-grid">
+        <div class="hero-gallery-col">
+          <div class="hero-main-media" id="hero-stage">
+            <!-- SVG Hardware Studio Render -->
+            <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TerraVolt Core X1 Studio View">
+              <defs>
+                <radialGradient id="gBg" cx="50%" cy="45%" r="60%">
+                  <stop offset="0%" stop-color="#2B1C3D"/><stop offset="55%" stop-color="#14161E"/><stop offset="100%" stop-color="#090B10"/>
+                </radialGradient>
+                <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#353945"/><stop offset="50%" stop-color="#1A1D24"/><stop offset="100%" stop-color="#0D0F14"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="600" fill="url(#gBg)"/>
+              <circle cx="300" cy="295" r="190" fill="none" stroke="rgba(200,101,250,0.22)" stroke-width="1.5" stroke-dasharray="6 8"/>
+              <rect x="170" y="135" width="260" height="320" rx="34" fill="url(#gMetal)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+              <rect x="196" y="162" width="208" height="266" rx="22" fill="#0B0D12" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+              <circle cx="300" cy="255" r="54" fill="none" stroke="#C865FA" stroke-width="5"/>
+              <text x="300" y="251" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" id="svg-watts">140W</text>
+              <text x="300" y="272" text-anchor="middle" fill="#C865FA" font-size="11" font-weight="700" letter-spacing="1.5" id="svg-mode">PD 3.1 GAN</text>
+              <rect x="228" y="346" width="62" height="24" rx="12" fill="#181B24" stroke="rgba(255,255,255,0.2)"/>
+              <rect x="310" y="346" width="62" height="24" rx="12" fill="#181B24" stroke="rgba(255,255,255,0.2)"/>
+              <text x="300" y="405" text-anchor="middle" fill="#9CA3AF" font-size="11" font-weight="700" letter-spacing="2" id="svg-label">TERRAVOLT CORE X1 · IP67</text>
+            </svg>
+          </div>
+
+          <div class="hero-thumbs">
+            <button type="button" class="hero-thumb is-active" data-view="140W|PD 3.1 GAN|TERRAVOLT CORE X1 · IP67" aria-label="View 1 Core Pod">
+              <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#14161E"/><rect x="28" y="18" width="44" height="64" rx="8" fill="#232734" stroke="#C865FA" stroke-width="2"/><circle cx="50" cy="45" r="12" fill="none" stroke="#C865FA" stroke-width="2.5"/></svg>
+            </button>
+            <button type="button" class="hero-thumb" data-view="DUAL|USB-C + 12V|IP67 WATERPROOF GASKETS" aria-label="View 2 Dual Ports">
+              <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#14161E"/><rect x="18" y="34" width="64" height="32" rx="10" fill="#232734" stroke="#fff" stroke-opacity="0.2"/><rect x="28" y="44" width="18" height="12" rx="6" fill="#0B0D12" stroke="#C865FA"/><rect x="54" y="44" width="18" height="12" rx="6" fill="#0B0D12" stroke="#34D399"/></svg>
+            </button>
+            <button type="button" class="hero-thumb" data-view="N52|MAGNETIC|VIBRATION-PROOF MOUNT" aria-label="View 3 Magnetic Base">
+              <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#14161E"/><circle cx="50" cy="50" r="28" fill="none" stroke="#C865FA" stroke-width="2" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="14" fill="#232734" stroke="#fff" stroke-opacity="0.3"/></svg>
+            </button>
+            <button type="button" class="hero-thumb" data-view="94.5%|COOL CORE|CNC ALUMINUM HEATSINK" aria-label="View 4 Thermal Core">
+              <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#14161E"/><g stroke="#C865FA" stroke-width="2"><line x1="25" y1="30" x2="75" y2="30"/><line x1="25" y1="42" x2="75" y2="42"/><line x1="25" y1="54" x2="75" y2="54"/><line x1="25" y1="66" x2="75" y2="66"/></g></svg>
+            </button>
+            <button type="button" class="hero-thumb" data-view="KIT|2X PODS|EXPEDITION TWIN BUNDLE" aria-label="View 5 Twin Bundle">
+              <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#14161E"/><rect x="20" y="25" width="28" height="50" rx="6" fill="#232734" stroke="#C865FA"/><rect x="52" y="25" width="28" height="50" rx="6" fill="#232734" stroke="#C865FA"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stack">
+          <div class="hero-cd-bar">
+            <span>EXPEDITION BUNDLE SAVINGS END IN</span>
+            <strong id="hero-cd">00:14:59</strong>
+          </div>
+
+          <div class="social-pill">
+            <div class="av-group" aria-hidden="true">
+              <span class="av" style="background:#6366F1;">J</span>
+              <span class="av" style="background:#8B5CF6;">M</span>
+              <span class="av" style="background:#EC4899;">K</span>
+            </div>
+            <span><strong>4.9/5</strong> &middot; 12,400+ field units deployed</span>
+          </div>
+
+          <h1>TerraVolt Core X1 — 140W Magnetic GaN Power Pod</h1>
+
+          <div class="price-row">
+            <span class="price-now" id="hero-price">$219.00</span>
+            <s class="price-was" id="hero-was">$338.00</s>
+            <span class="save-tag" id="hero-save">SAVE 35%</span>
+          </div>
+
+          <p class="hero-lead">IP67 weather-sealed 140W USB-C PD 3.1 power hub with an N52 magnetic mount. Built for overland rigs, remote workstations, and alpine basecamps — zero thermal throttling, zero clutter.</p>
+
+          <div class="pills-row">
+            <span class="hpill">IP67 Sealed</span>
+            <span class="hpill">140W PD 3.1</span>
+            <span class="hpill">30-Day Trial</span>
+          </div>
+
+          <div class="checks">
+            <div class="chk"><span class="chk-dot">✓</span><span>Full-speed 140W laptop, drone &amp; camera fast charging</span></div>
+            <div class="chk"><span class="chk-dot">✓</span><span>N52 magnetic lock grips truck panels &amp; steel desks</span></div>
+            <div class="chk"><span class="chk-dot">✓</span><span>Sub-zero rated seals (-20°C to +55°C operating window)</span></div>
+            <div class="chk"><span class="chk-dot">✓</span><span>2-Year direct replacement warranty included</span></div>
+          </div>
+
+          <div>
+            <span class="jump-lbl">Jump to:</span>
+            <div class="jump-grid">
+              <a href="#cro-how-it-works"><span class="jump-d">↓ How it works</span><span class="jump-m">↓ Setup</span></a>
+              <a href="#cro-compare"><span class="jump-d">↓ Core X1 vs Others</span><span class="jump-m">↓ Compare</span></a>
+              <a href="#cro-reviews"><span class="jump-d">↓ Reviews</span><span class="jump-m">↓ Reviews</span></a>
+              <a href="#cro-faq"><span class="jump-d">↓ FAQs</span><span class="jump-m">↓ FAQs</span></a>
+            </div>
+          </div>
+
+          <div class="bundle-head">
+            <strong>Choose Your Kit</strong>
+            <span style="color:#9CA3AF;">Insured Express Shipping</span>
+          </div>
+          <div class="bundle-list" id="bundle-list">
+            <button type="button" class="bundle-opt" data-price="$129.00" data-was="$169.00" data-save="SAVE 24%">
+              <div><strong>Single Pod Kit</strong><small>1× Core X1 + 2m 140W Cable</small></div>
+              <strong>$129.00</strong>
+            </button>
+            <button type="button" class="bundle-opt is-active" data-price="$219.00" data-was="$338.00" data-save="SAVE 35%">
+              <div><strong>Expedition Twin-Pack <span class="bundle-pill">MOST POPULAR</span></strong><small>2× Core X1 + Dual Mounts + Hard Case</small></div>
+              <strong>$219.00</strong>
+            </button>
+            <button type="button" class="bundle-opt" data-price="$399.00" data-was="$676.00" data-save="SAVE 41%">
+              <div><strong>Overland Fleet 4-Pack</strong><small>4× Core X1 + Full Rig Harness Kit</small></div>
+              <strong>$399.00</strong>
+            </button>
+          </div>
+
+          <div class="buy-row">
+            <div class="qty-box">
+              <button type="button" id="qty-dec" aria-label="Decrease">−</button>
+              <input type="number" id="qty-in" value="1" min="1" aria-label="Quantity">
+              <button type="button" id="qty-inc" aria-label="Increase">+</button>
+            </div>
+            <button type="button" class="atc-btn" id="hero-atc">Add to Cart — $219.00</button>
+          </div>
+
+          <!-- Hero Payment Badges (390px single-row nowrap) -->
+          <div class="pay-row pay-row--hero" aria-label="Accepted payment methods">
+            <span class="pay-card" style="background:#016FD0;"><svg viewBox="0 0 38 24"><text x="19" y="11" text-anchor="middle" font-size="7.2" font-weight="900" fill="#FFF">AM</text><text x="19" y="18.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#FFF">EX</text></svg></span>
+            <span class="pay-card" style="background:#FFF;"><svg viewBox="0 0 38 24"><path d="M12.2 8.8c.4-.5.7-1.1.6-1.8-.6 0-1.3.4-1.7.9-.4.4-.7 1.1-.6 1.7.7.1 1.3-.3 1.7-.8zm.6.9c-.9-.1-1.7.5-2.2.5-.5 0-1.2-.5-1.9-.5-1 0-1.9.6-2.4 1.5-1 1.8-.3 4.4.7 5.8.5.7 1.1 1.5 1.8 1.5.7 0 1-.5 1.9-.5.9 0 1.1.5 1.9.5.8 0 1.3-.7 1.8-1.4.6-.8.8-1.6.8-1.7 0 0-1.6-.6-1.6-2.4 0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.1-2.1-1z" fill="#111"/><text x="16.5" y="15.8" font-size="8.6" font-weight="600" fill="#111">Pay</text></svg></span>
+            <span class="pay-card" style="background:#FFF;"><svg viewBox="0 0 38 24"><text x="19" y="15.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#4285F4">G Pay</text></svg></span>
+            <span class="pay-card" style="background:#FFF;"><svg viewBox="0 0 38 24"><circle cx="15" cy="12" r="6.5" fill="#EB001B"/><circle cx="23" cy="12" r="6.5" fill="#F79E1B" fill-opacity="0.9"/></svg></span>
+            <span class="pay-card" style="background:#FFF;"><svg viewBox="0 0 38 24"><text x="19" y="15.5" text-anchor="middle" font-size="9.5" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg></span>
+            <span class="pay-card" style="background:#5A31F4;"><svg viewBox="0 0 38 24"><text x="19" y="14.8" text-anchor="middle" font-size="8" font-weight="800" fill="#FFF">shop</text></svg></span>
+          </div>
+
+          <div class="app-compat-note">
+            <span><strong>@app Slot Preserved:</strong> Plug-and-play compatible with Loox, Judge.me, MoonBundle &amp; Kaching</span>
+          </div>
+
+          <div class="mbg-banner">
+            <span><strong>30-Day Trail-Tested Guarantee</strong> &middot; Free return label if it doesn't outperform</span>
+          </div>
+
+          <div class="compat-pair">
+            <div class="compat-box"><strong>12V / 24V &amp; USB-C</strong><span>Trucks, SUVs &amp; Laptops</span></div>
+            <div class="compat-box"><strong>24–48h Dispatch</strong><span>Insured global tracking</span></div>
+          </div>
+
+          <div class="acc-list">
+            <details class="acc-item" open>
+              <summary><span>What's included in the box?</span><span>+</span></summary>
+              <div class="acc-body">TerraVolt Core X1 pod, 2m 240W E-Marker braided cable, steel adhesive anchor plate, and weatherproof travel pouch.</div>
+            </details>
+            <details class="acc-item">
+              <summary><span>Shipping &amp; 2-Year Warranty</span><span>+</span></summary>
+              <div class="acc-body">Dispatches within 24–48 business hours. Covered by a 24-month direct hardware replacement guarantee.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Split Showcase -->
+  <section class="cro-shell" style="background:#181A20;" id="cro-why" data-bp-section="cro-dk-split-showcase">
+    <span class="bp-tag">Section 03 · cro-dk-split-showcase.liquid</span>
+    <div class="cro-inner">
+      <div class="split-grid">
+        <div>
+          <div class="cro-eyebrow">ENGINEERED FOR PERFORMANCE</div>
+          <h2 class="cro-h2">Power Smarter, <span>Zero Throttling</span></h2>
+          <p class="cro-sub">Standard plastic power bricks overheat in sun-baked truck cabins and short out in rain. Core X1 seals aerospace-grade GaN III circuitry inside a CNC alloy chassis.</p>
+          <div class="feat-list">
+            <button type="button" class="feat-btn is-active" data-s-eye="THERMAL STABILITY" data-s-t="94.5% GaN III Efficiency" data-s-d="Runs 18°C cooler under sustained 140W laptop + camera loads.">
+              <div class="feat-ico">01</div><div><h4>94.5% GaN III Efficiency</h4><p>Sustained 140W peak output without thermal step-down.</p></div>
+            </button>
+            <button type="button" class="feat-btn" data-s-eye="WEATHER SEALING" data-s-t="IP67 Submersible Gasket" data-s-d="Silicone port caps keep trail dust, mud, and downpours out.">
+              <div class="feat-ico">02</div><div><h4>IP67 Submersible Gasket</h4><p>Tested against rain, dust storms, and washdowns.</p></div>
+            </button>
+            <button type="button" class="feat-btn" data-s-eye="MOUNTING" data-s-t="N52 Magnetic Lock" data-s-d="Snaps firmly onto vehicle consoles, racks, or steel workbenches.">
+              <div class="feat-ico">03</div><div><h4>N52 Magnetic Lock</h4><p>Zero drilling or loose velcro straps on rough terrain.</p></div>
+            </button>
+          </div>
+        </div>
+        <div class="telem-card">
+          <div class="telem-pill"><span>LIVE TELEMETRY STAGE</span></div>
+          <div class="telem-box">
+            <small id="split-eye">THERMAL STABILITY</small>
+            <strong id="split-title">94.5% GaN III Efficiency</strong>
+            <p id="split-desc">Runs 18°C cooler under sustained 140W laptop + camera loads.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: Comparison -->
+  <section class="cro-shell" style="background:#202020;" id="cro-compare" data-bp-section="cro-dk-comparison">
+    <span class="bp-tag">Section 04 · cro-dk-comparison.liquid</span>
+    <div class="cmp-wrap">
+      <div class="cmp-head">
+        <div class="cro-eyebrow">HOW IT STACKS UP</div>
+        <h2 class="cro-h2">Why Choose <span>TerraVolt Core X1?</span></h2>
+        <p class="cro-sub">Side-by-side comparison across output, durability, and mounting security.</p>
+      </div>
+      <div class="cmp-grid">
+        <div class="cmp-hcell" style="align-items:flex-start;text-align:left;"><strong>Key Specs</strong><span>Lab verified</span></div>
+        <div class="cmp-hcell cmp-win is-top"><span class="cmp-pill">BEST CHOICE</span><strong style="color:var(--cro-accent);">Core X1</strong><span>Pro GaN</span></div>
+        <div class="cmp-hcell"><strong>Budget Banks</strong><span>Plastic</span></div>
+        <div class="cmp-hcell"><strong>Legacy Inverters</strong><span>Bulky</span></div>
+
+        <div class="cmp-cell"><strong>140W Sustained PD 3.1</strong></div>
+        <div class="cmp-cell is-c cmp-win"><span class="yes-dot" data-cro-reveal="scale" style="--cro-i:0;">✓</span></div>
+        <div class="cmp-cell is-c">✕</div>
+        <div class="cmp-cell is-c">Partial</div>
+
+        <div class="cmp-cell"><strong>IP67 Weather-Sealed</strong></div>
+        <div class="cmp-cell is-c cmp-win"><span class="yes-dot" data-cro-reveal="scale" style="--cro-i:1;">✓</span></div>
+        <div class="cmp-cell is-c">✕</div>
+        <div class="cmp-cell is-c">✕</div>
+
+        <div class="cmp-cell"><strong>N52 Magnetic Mount</strong></div>
+        <div class="cmp-cell is-c cmp-win"><span class="yes-dot" data-cro-reveal="scale" style="--cro-i:2;">✓</span></div>
+        <div class="cmp-cell is-c">✕</div>
+        <div class="cmp-cell is-c">✕</div>
+
+        <div class="cmp-cell" style="border-bottom:none;"><strong>2-Year Swap Warranty</strong></div>
+        <div class="cmp-cell is-c cmp-win is-btm" style="border-bottom:none;"><span class="yes-dot" data-cro-reveal="scale" style="--cro-i:3;">✓</span></div>
+        <div class="cmp-cell is-c" style="border-bottom:none;">90 Days</div>
+        <div class="cmp-cell is-c" style="border-bottom:none;">1 Year</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 05: Architecture Dock -->
+  <section class="cro-shell" style="background:#0B0C0F;" id="cro-how-it-works" data-bp-section="cro-dk-how-it-works-cards">
+    <span class="bp-tag">Section 05 · cro-dk-how-it-works-cards.liquid</span>
+    <div class="how-box">
+      <div class="cro-eyebrow">THREE-LAYER ARCHITECTURE</div>
+      <h2 class="cro-h2">Built for <span>Zero-Fail Field Power</span></h2>
+      <div class="how-stage">
+        <svg viewBox="0 0 340 255" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="255" fill="#10131C"/><circle cx="170" cy="127" r="78" fill="none" stroke="#C865FA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/><rect x="105" y="65" width="130" height="125" rx="18" fill="#1C202B" stroke="#C865FA" stroke-width="2"/><text x="170" y="133" text-anchor="middle" fill="#FFF" font-size="14" font-weight="800" id="how-svg-lbl">SMART GAN CORE</text></svg>
+      </div>
+      <div class="how-dock">
+        <button type="button" class="how-tab is-active" data-how-svg="SMART GAN CORE" data-how-cap="Real-time thermal and voltage sensors stabilize 140W output under heavy loads."><span class="how-num">1</span><span>Smart GaN</span></button>
+        <button type="button" class="how-tab" data-how-svg="IP67 ALLOY SHELL" data-how-cap="CNC-machined 6061 aluminum enclosure shields internals from rain, dust, and shock."><span class="how-num">2</span><span>IP67 Shell</span></button>
+        <button type="button" class="how-tab" data-how-svg="N52 SNAP LOCK" data-how-cap="High-hold neodymium array mounts cleanly to steel consoles or roof racks in seconds."><span class="how-num">3</span><span>N52 Mount</span></button>
+      </div>
+      <p class="cro-sub" id="how-caption" style="max-width:540px;margin:0 auto;">Real-time thermal and voltage sensors stabilize 140W output under heavy loads.</p>
+    </div>
+  </section>
+
+  <!-- Section 06: Timeline -->
+  <section class="cro-shell" style="background:#202020;" data-bp-section="cro-dk-step-timeline">
+    <span class="bp-tag">Section 06 · cro-dk-step-timeline.liquid</span>
+    <div class="cro-inner">
+      <div class="tl-wrap">
+        <div class="tl-media">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" fill="#14161C"/><circle cx="200" cy="200" r="120" fill="rgba(200,101,250,0.08)" stroke="rgba(200,101,250,0.4)" stroke-width="2"/><text x="200" y="195" text-anchor="middle" fill="#FFF" font-size="22" font-weight="800">60-SECOND</text><text x="200" y="224" text-anchor="middle" fill="#C865FA" font-size="14" font-weight="700">MODULAR DEPLOY</text></svg>
+        </div>
+        <div>
+          <div class="cro-eyebrow">QUICK DEPLOY</div>
+          <h2 class="cro-h2">From box to peak power <span>in 60 seconds</span></h2>
+          <ol class="tl-list">
+            <div class="tl-track"><div class="tl-fill"></div></div>
+            <li class="tl-item is-on"><div class="tl-dot">01</div><div><h4 style="margin:0 0 4px;">Snap onto any steel mount</h4><p style="margin:0;color:#C4C9D4;font-size:14px;">High-grip N52 magnetic base holds fast without drilling or wiring.</p></div></li>
+            <li class="tl-item is-on"><div class="tl-dot">02</div><div><h4 style="margin:0 0 4px;">Plug 140W USB-C PD 3.1</h4><p style="margin:0;color:#C4C9D4;font-size:14px;">Auto-negotiates optimal voltage for laptops, drones, and field gear.</p></div></li>
+            <li class="tl-item"><div class="tl-dot">03</div><div><h4 style="margin:0 0 4px;">Monitor live wattage</h4><p style="margin:0;color:#9CA3AF;font-size:14px;">Integrated OLED telemetry confirms real-time output and thermal headroom.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 07: Specs Hub -->
+  <section class="cro-shell" style="background:#07090E;" id="cro-specs" data-bp-section="cro-dk-specs-hub">
+    <span class="bp-tag">Section 07 · cro-dk-specs-hub.liquid</span>
+    <div class="cro-inner">
+      <div style="text-align:center;max-width:620px;margin:0 auto;">
+        <div class="cro-eyebrow">SPECIFICATIONS</div>
+        <h2 class="cro-h2">Engineered down to <span>every detail</span></h2>
+      </div>
+      <div class="hub-stage">
+        <div class="hub-col">
+          <button type="button" class="spec-btn is-active" data-hub-t="140W USB-C PD 3.1" data-hub-d="Supports full 28V/5A fast charging for flagship laptops and mobile rigs."><div class="spec-ico">01</div><div><h4>140W PD 3.1</h4><p>Dual high-speed USB-C</p></div></button>
+          <button type="button" class="spec-btn" data-hub-t="IP67 Sealed Shell" data-hub-d="Gasketed housing resists rain, trail dust, and accidental splashes."><div class="spec-ico">02</div><div><h4>IP67 Sealed</h4><p>Dust &amp; rain proof</p></div></button>
+          <button type="button" class="spec-btn" data-hub-t="N52 Magnetic Lock" data-hub-d="24 lb shear hold keeps your hub anchored over washboard roads."><div class="spec-ico">03</div><div><h4>N52 Magnet</h4><p>24 lb shear hold</p></div></button>
+        </div>
+        <div class="hub-center-card">
+          <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="360" fill="#0E1118"/><rect x="55" y="45" width="190" height="270" rx="28" fill="#181C26" stroke="#C865FA" stroke-width="2"/><text x="150" y="165" text-anchor="middle" fill="#FFF" font-size="18" font-weight="800" id="hub-readout-t">140W USB-C PD 3.1</text><text x="150" y="192" text-anchor="middle" fill="#C865FA" font-size="11" font-weight="700">TESTED HARDWARE SPEC</text></svg>
+        </div>
+        <div class="hub-col">
+          <button type="button" class="spec-btn" data-hub-t="-20°C to +55°C" data-hub-d="Cold-rated internal cells and CNC heatsink prevent extreme weather shutdowns."><div class="spec-ico">04</div><div><h4>-20°C Rated</h4><p>All-season thermal window</p></div></button>
+          <button type="button" class="spec-btn" data-hub-t="385g Ultralight" data-hub-d="Pocketable footprint drops easily into camera bags or gloveboxes."><div class="spec-ico">05</div><div><h4>385g Body</h4><p>Compact alloy frame</p></div></button>
+          <button type="button" class="spec-btn" data-hub-t="2-Year Warranty" data-hub-d="Backed by 24-month direct hardware replacement support."><div class="spec-ico">06</div><div><h4>2-Yr Support</h4><p>Direct replacement</p></div></button>
+        </div>
+      </div>
+      <p id="hub-readout-d" style="text-align:center;color:#D1D5DB;font-size:13.5px;margin-top:18px;">Supports full 28V/5A fast charging for flagship laptops and mobile rigs.</p>
+    </div>
+  </section>
+
+  <!-- Section 08 & 09: Video Proof + Use Cases -->
+  <section class="cro-shell" style="background:#202020;" data-bp-section="cro-dk-usecases-grid">
+    <span class="bp-tag">Sections 08 &amp; 09 · Video Rail + cro-dk-usecases-grid.liquid</span>
+    <div class="cro-inner">
+      <div style="text-align:center;margin-bottom:26px;">
+        <div class="cro-eyebrow">FIELD DEPLOYMENTS</div>
+        <h2 class="cro-h2">Built for every <span>mission &amp; rig</span></h2>
+      </div>
+      <div class="uc-track">
+        <article class="uc-card"><span class="uc-badge">Overland</span><div><h4 style="margin:0 0 6px;font-size:19px;">Truck &amp; SUV Consoles</h4><p style="margin:0;font-size:13.5px;color:#D4D8DF;">Magnetic lock keeps laptops and radios topped off across rough trails.</p></div></article>
+        <article class="uc-card"><span class="uc-badge">Alpine</span><div><h4 style="margin:0 0 6px;font-size:19px;">Sub-Zero Basecamps</h4><p style="margin:0;font-size:13.5px;color:#D4D8DF;">Cold-weather rated seals power drones and headlamps in freezing conditions.</p></div></article>
+        <article class="uc-card"><span class="uc-badge">Creators</span><div><h4 style="margin:0 0 6px;font-size:19px;">Location Workstations</h4><p style="margin:0;font-size:13.5px;color:#D4D8DF;">Sustained 140W output runs cinema rigs and MacBooks without fan noise.</p></div></article>
+        <article class="uc-card"><span class="uc-badge">Emergency</span><div><h4 style="margin:0 0 6px;font-size:19px;">All-Season Go-Bags</h4><p style="margin:0;font-size:13.5px;color:#D4D8DF;">IP67 shell stays ready in wet weather or emergency roadside kits.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 10: Reviews Wall -->
+  <section class="cro-shell" style="background:#181A20;" id="cro-reviews" data-bp-section="cro-dk-reviews-wall">
+    <span class="bp-tag">Section 10 · cro-dk-reviews-wall.liquid (@app Compatible)</span>
+    <div class="cro-inner">
+      <div style="text-align:center;margin-bottom:28px;">
+        <h2 class="cro-h2">Trusted by <span>12,400+ field owners</span></h2>
+      </div>
+      <div class="rev-quotes">
+        <article class="q-card"><div><div style="color:#FFC107;">★★★★★</div><h3 style="font-size:15px;margin:8px 0 4px;">Zero throttling in Moab heat</h3><p style="font-size:13.5px;color:#E5E7EB;margin:0;">Ran my Starlink mini and MacBook off one Core X1 all weekend with zero heat shutdowns.</p></div><div style="font-size:12px;color:#B4BAC4;display:flex;justify-content:space-between;"><strong>Alex M.</strong><span>Verified Buyer</span></div></article>
+        <article class="q-card"><div><div style="color:#FFC107;">★★★★★</div><h3 style="font-size:15px;margin:8px 0 4px;">N52 magnet doesn't budge</h3><p style="font-size:13.5px;color:#E5E7EB;margin:0;">Mounted inside my Tacoma bed rail — stayed locked through 40 miles of washboard.</p></div><div style="font-size:12px;color:#B4BAC4;display:flex;justify-content:space-between;"><strong>Elena R.</strong><span>Verified Buyer</span></div></article>
+        <article class="q-card"><div><div style="color:#FFC107;">★★★★★</div><h3 style="font-size:15px;margin:8px 0 4px;">Clean dark OEM finish</h3><p style="font-size:13.5px;color:#E5E7EB;margin:0;">Feels like CNC camera gear instead of cheap glossy plastic.</p></div><div style="font-size:12px;color:#B4BAC4;display:flex;justify-content:space-between;"><strong>Marcus W.</strong><span>Verified Buyer</span></div></article>
+      </div>
+      <div class="wall-grid">
+        <article class="wall-card"><div class="wall-body"><div style="color:#FFC107;font-size:13px;">★★★★★</div><p style="font-size:13px;color:#E5E7EB;">Fastest field charger in my camera bag.</p><strong style="font-size:12px;">Chris K.</strong></div></article>
+        <article class="wall-card"><div class="wall-body"><div style="color:#FFC107;font-size:13px;">★★★★★</div><p style="font-size:13px;color:#E5E7EB;">Survived a pouring rainstorm on our roof rack.</p><strong style="font-size:12px;">Devon S.</strong></div></article>
+        <article class="wall-card"><div class="wall-body"><div style="color:#FFC107;font-size:13px;">★★★★★</div><p style="font-size:13px;color:#E5E7EB;">Ordered the Twin-Pack after testing one unit.</p><strong style="font-size:12px;">Taylor N.</strong></div></article>
+        <article class="wall-card"><div class="wall-body"><div style="color:#FFC107;font-size:13px;">★★★★★</div><p style="font-size:13px;color:#E5E7EB;">Zero coil whine and crisp OLED wattage meter.</p><strong style="font-size:12px;">Sam P.</strong></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 11: Filterable FAQ -->
+  <section class="cro-shell" style="background:#202020;" id="cro-faq" data-bp-section="cro-dk-faq-accordion">
+    <span class="bp-tag">Section 11 · cro-dk-faq-accordion.liquid (JSON-LD SEO)</span>
+    <div class="faq-wrap">
+      <div style="text-align:center;margin-bottom:22px;">
+        <div class="cro-eyebrow">GOT QUESTIONS?</div>
+        <h2 class="cro-h2">Frequently asked <span>questions</span></h2>
+      </div>
+      <div class="faq-pills">
+        <button type="button" class="faq-pill is-active" data-faq="all">All</button>
+        <button type="button" class="faq-pill" data-faq="setup">Setup</button>
+        <button type="button" class="faq-pill" data-faq="compat">Compatibility</button>
+        <button type="button" class="faq-pill" data-faq="warranty">Warranty</button>
+      </div>
+      <div class="faq-box">
+        <details class="faq-item" data-faq-item="setup" open><summary><span>How fast does Core X1 mount in a vehicle?</span><span>+</span></summary><div class="acc-body" style="padding:0 0 16px;">Attach the included steel anchor plate or snap directly onto any bare metal panel in under 60 seconds.</div></details>
+        <details class="faq-item" data-faq-item="compat"><summary><span>Can it power a 16-inch MacBook Pro at full speed?</span><span>+</span></summary><div class="acc-body" style="padding:0 0 16px;">Yes — Port 1 outputs full 140W USB-C PD 3.1 (28V/5A) with an included 240W E-Marker cable.</div></details>
+        <details class="faq-item" data-faq-item="warranty"><summary><span>What does the 30-day trail trial cover?</span><span>+</span></summary><div class="acc-body" style="padding:0 0 16px;">Test Core X1 on your vehicle or trip for 30 days. Return for a full refund if it falls short.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 12: Guarantee + Cross-Sell -->
+  <section class="cro-shell" style="background:radial-gradient(60% 100% at 50% 0%,rgba(200,101,250,0.16),transparent 70%),#111319;text-align:center;" data-bp-section="cro-dk-guarantee-banner">
+    <span class="bp-tag">Section 12 · cro-dk-guarantee-banner.liquid</span>
+    <div class="cro-inner" style="max-width:860px;">
+      <h2 class="guar-title">Field-test it for <span style="color:var(--cro-accent);">30 days risk-free.</span></h2>
+      <p class="cro-sub" style="max-width:540px;margin:0 auto 24px;">Put TerraVolt Core X1 through real road, trail, and studio loads. Full 2-year replacement warranty included.</p>
+      <a href="#cro-hero" class="atc-btn" style="display:inline-flex;align-items:center;justify-content:center;padding:0 30px;text-decoration:none;border-radius:999px;">Claim Twin-Pack Today →</a>
+    </div>
+  </section>
+
+  <section class="cro-shell" style="background:#202020;" data-bp-section="cro-dk-cross-sell-grid">
+    <span class="bp-tag">Section 12b · cro-dk-cross-sell-grid.liquid</span>
+    <div class="cro-inner">
+      <h2 class="cro-h2" style="text-align:center;">Complete Your Rig</h2>
+      <div class="rel-grid">
+        <a href="#cro-hero" class="rel-card"><div style="padding:20px;text-align:center;"><strong>240W Braided PD Cable</strong><p style="color:#9CA3AF;font-size:13px;">$24.00 <s>$34.00</s></p></div></a>
+        <a href="#cro-hero" class="rel-card"><div style="padding:20px;text-align:center;"><strong>Molle Tactical Mount</strong><p style="color:#9CA3AF;font-size:13px;">$29.00 <s>$39.00</s></p></div></a>
+        <a href="#cro-hero" class="rel-card"><div style="padding:20px;text-align:center;"><strong>IP67 Hard Carry Case</strong><p style="color:#9CA3AF;font-size:13px;">$34.00 <s>$49.00</s></p></div></a>
+        <a href="#cro-hero" class="rel-card"><div style="padding:20px;text-align:center;"><strong>12V Anderson Harness</strong><p style="color:#9CA3AF;font-size:13px;">$39.00 <s>$54.00</s></p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 13: Newsletter & Footer -->
+  <footer class="cro-shell" style="background:#14161C;" data-bp-section="cro-dk-vip-newsletter">
+    <span class="bp-tag">Section 13 · cro-dk-vip-newsletter.liquid</span>
+    <div style="max-width:480px;margin:0 auto;text-align:center;">
+      <h3 style="margin:0 0 6px;font-size:20px;">Unlock Expedition Drops</h3>
+      <p style="margin:0 0 16px;font-size:13.5px;color:#9CA3AF;">Join 18,000+ overland &amp; tech builders for early access.</p>
+      <form onsubmit="event.preventDefault();showToast('Subscribed to TerraVolt Demo VIP list!');" style="display:flex;flex-direction:column;gap:10px;">
+        <input type="email" required placeholder="Enter your email" style="height:46px;border-radius:10px;background:#0F1117;border:1px solid var(--cro-border);color:#FFF;padding:0 14px;">
+        <button type="submit" class="atc-btn" style="height:46px;border-radius:10px;">Join VIP List</button>
+      </form>
+      <p style="margin-top:22px;font-size:11.5px;color:#9CA3AF;">&copy; 2026 TerraVolt™ Demo Showcase &middot; support@terravolt-demo.example</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="stk-bar">
+    <div class="stk-meta">
+      <strong style="font-size:14px;">TerraVolt Core X1</strong>
+      <small style="display:block;font-size:11.5px;color:#9CA3AF;">4.9★ · 30-Day Trial · 2-Yr Warranty</small>
+    </div>
+    <button type="button" class="stk-cta" id="stk-cta-btn">Get Kit — $219.00</button>
+  </div>
+
+  <div class="tv-toast" id="tv-toast"></div>
+
+  <script>
+    function showToast(msg) {
+      var t = document.getElementById('tv-toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function() { t.style.display = 'none'; }, 2800);
+    }
+
+    // Blueprint X-Ray Toggle
+    document.getElementById('bp-toggle').addEventListener('click', function() {
+      var on = document.body.classList.toggle('is-blueprint');
+      this.classList.toggle('is-on', on);
+      this.textContent = on ? 'Blueprint X-Ray: ON' : 'Blueprint X-Ray: OFF';
+    });
+
+    // Countdown
+    (function() {
+      var sec = 14 * 60 + 59;
+      setInterval(function() {
+        sec = sec <= 0 ? 899 : sec - 1;
+        var txt = '00:' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+        document.getElementById('top-cd').textContent = txt;
+        document.getElementById('hero-cd').textContent = txt;
+      }, 1000);
+    })();
+
+    // Gallery Thumbnails
+    document.querySelectorAll('.hero-thumb').forEach(function(th) {
+      th.addEventListener('click', function() {
+        document.querySelectorAll('.hero-thumb').forEach(function(x) { x.classList.remove('is-active'); });
+        th.classList.add('is-active');
+        var parts = (th.dataset.view || '').split('|');
+        if (parts.length === 3) {
+          document.getElementById('svg-watts').textContent = parts[0];
+          document.getElementById('svg-mode').textContent = parts[1];
+          document.getElementById('svg-label').textContent = parts[2];
+        }
+      });
+    });
+
+    // Bundle Switcher + Qty
+    var currentPrice = '$219.00';
+    document.querySelectorAll('.bundle-opt').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.bundle-opt').forEach(function(x) { x.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        currentPrice = btn.dataset.price;
+        document.getElementById('hero-price').textContent = currentPrice;
+        document.getElementById('hero-was').textContent = btn.dataset.was;
+        document.getElementById('hero-save').textContent = btn.dataset.save;
+        document.getElementById('hero-atc').textContent = 'Add to Cart — ' + currentPrice;
+        document.getElementById('stk-cta-btn').textContent = 'Get Kit — ' + currentPrice;
+      });
+    });
+
+    document.getElementById('qty-dec').addEventListener('click', function() {
+      var q = document.getElementById('qty-in');
+      q.value = Math.max(1, (parseInt(q.value, 10) || 1) - 1);
+    });
+    document.getElementById('qty-inc').addEventListener('click', function() {
+      var q = document.getElementById('qty-in');
+      q.value = (parseInt(q.value, 10) || 1) + 1;
+    });
+    document.getElementById('hero-atc').addEventListener('click', function() {
+      showToast('Added ' + document.getElementById('qty-in').value + '× Kit (' + currentPrice + ') to Demo Cart');
+    });
+    document.getElementById('stk-cta-btn').addEventListener('click', function() {
+      document.getElementById('cro-hero').scrollIntoView({ behavior: 'smooth' });
+      showToast('Selected Kit Ready (' + currentPrice + ')');
+    });
+
+    // Split Switcher
+    document.querySelectorAll('.feat-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.feat-btn').forEach(function(x) { x.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        document.getElementById('split-eye').textContent = btn.dataset.sEye;
+        document.getElementById('split-title').textContent = btn.dataset.sT;
+        document.getElementById('split-desc').textContent = btn.dataset.sD;
+      });
+    });
+
+    // How It Works Tabs
+    document.querySelectorAll('.how-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.how-tab').forEach(function(x) { x.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        document.getElementById('how-svg-lbl').textContent = tab.dataset.howSvg;
+        document.getElementById('how-caption').textContent = tab.dataset.howCap;
+      });
+    });
+
+    // Specs Hub
+    document.querySelectorAll('.spec-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.spec-btn').forEach(function(x) { x.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        document.getElementById('hub-readout-t').textContent = btn.dataset.hubT;
+        document.getElementById('hub-readout-d').textContent = btn.dataset.hubD;
+      });
+    });
+
+    // FAQ Filter
+    document.querySelectorAll('[data-faq]').forEach(function(pill) {
+      pill.addEventListener('click', function() {
+        var cat = pill.dataset.faq;
+        document.querySelectorAll('[data-faq]').forEach(function(x) { x.classList.remove('is-active'); });
+        pill.classList.add('is-active');
+        document.querySelectorAll('[data-faq-item]').forEach(function(it) {
+          it.hidden = !(cat === 'all' || it.dataset.faqItem === cat);
+        });
+      });
+    });
+
+    // Scroll Reveal
+    (function() {
+      var els = document.querySelectorAll('[data-cro-reveal]');
+      if (!('IntersectionObserver' in window)) { els.forEach(function(e) { e.classList.add('is-in'); }); return; }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      els.forEach(function(e) { io.observe(e); });
+    })();
+
+    // Built-in ?qa=1 Self-Check Hook
+    (function() {
+      if (location.search.indexOf('qa=1') === -1) return;
+      function runQA() {
+        var sw = document.documentElement.scrollWidth;
+        var iw = window.innerWidth;
+        var brokenImgs = Array.from(document.querySelectorAll('img')).filter(function(i) { return i.naturalWidth === 0; }).length;
+        var gal = document.querySelector('.hero-gallery-col');
+        var stickyBlocked = false;
+        if (gal) {
+          var p = gal.parentElement;
+          while (p && p !== document.documentElement) {
+            var ov = getComputedStyle(p).overflowX;
+            if (ov === 'hidden' || ov === 'auto' || ov === 'scroll') stickyBlocked = true;
+            p = p.parentElement;
+          }
+        }
+        var htmlOv = getComputedStyle(document.documentElement).overflowX;
+        var bodyOv = getComputedStyle(document.body).overflowX;
+        var report = {
+          viewport: iw + 'x' + window.innerHeight,
+          scrollWidth: sw,
+          horizontalOverflow: sw > iw,
+          brokenImages: brokenImgs,
+          stickyAncestorBlocked: stickyBlocked,
+          overflowMode: htmlOv + '/' + bodyOv
+        };
+        window.__QA_REPORT = report;
+        var badge = document.createElement('div');
+        badge.id = 'qa-overlay-badge';
+        badge.style.cssText = 'position:fixed;bottom:76px;left:12px;z-index:999;background:#090A0F;border:1.5px solid ' + (report.horizontalOverflow || brokenImgs || stickyBlocked ? '#EF4444' : '#34D399') + ';color:#FFF;padding:7px 12px;border-radius:10px;font-size:11px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.6);';
+        badge.textContent = 'QA [' + report.viewport + '] sw=' + sw + ' overflow=' + report.horizontalOverflow + ' stickyBlocked=' + stickyBlocked + ' imgsBroken=' + brokenImgs;
+        document.body.appendChild(badge);
+        console.log('QA_REPORT:', JSON.stringify(report));
+      }
+      if (document.readyState === 'complete') runQA();
+      else window.addEventListener('load', runQA);
+    })();
+  </script>
+</body>
+</html>
