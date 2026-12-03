@@ -345,45 +345,196 @@
       gap: 32px;
       align-items: center;
     }
-    .ink-stage {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
+    /* Interactive Cart Drawer & Tiered Upsell Lab */
+    .cart-lab {
+      background: #0D1017;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      aspect-ratio: 16 / 10;
-      background: #2C3A42;
-    }
-    .ink-stage svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .ink-controls {
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
-    .ink-trigger {
-      background: var(--accent);
-      color: #111111;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 13.5px;
+    .cart-lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cart-save-pill {
+      font-size: 11px;
       font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(200, 101, 250, 0.16);
+      border: 1px solid rgba(200, 101, 250, 0.45);
+      color: #F5D0FE;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.25s var(--ease);
+    }
+    .ship-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .ship-msg {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ship-msg.is-unlocked { color: var(--emerald); }
+    .ship-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .ship-fill {
+      height: 100%;
+      width: 79%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #A855F7 0%, var(--accent) 100%);
+      transition: width 0.55s var(--ease), background 0.35s var(--ease);
+    }
+    .ship-fill.is-unlocked {
+      background: linear-gradient(90deg, #10B981 0%, var(--emerald) 100%);
+    }
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .cart-item-meta strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .cart-item-meta span { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: #0B0D12;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      height: 34px;
+    }
+    .qty-stepper button {
+      width: 30px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .ink-trigger:hover { filter: brightness(1.06); }
-    .ink-reset {
+    .qty-stepper span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .upsell-list { display: flex; flex-direction: column; gap: 8px; }
+    .upsell-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .upsell-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .upsell-btn.is-checked {
+      border-color: var(--accent);
+      background: rgba(200, 101, 250, 0.10);
+    }
+    .upsell-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .upsell-chk {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.18s var(--ease);
+    }
+    .upsell-btn.is-checked .upsell-chk {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111111;
+    }
+    .upsell-name { font-size: 13px; font-weight: 600; display: block; }
+    .upsell-sub { font-size: 11.5px; color: var(--muted); display: block; }
+    .upsell-price { font-size: 12.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .upsell-price s { color: var(--muted); font-weight: 500; margin-left: 4px; font-size: 11.5px; }
+    .cart-atc-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #111111;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.25s var(--ease), transform 0.15s ease, filter 0.15s ease;
+    }
+    .cart-atc-btn:hover { filter: brightness(1.06); }
+    .cart-atc-btn.is-adding { background: #A855F7; color: #FFFFFF; transform: scale(0.99); }
+    .cart-atc-btn.is-added { background: var(--emerald); color: #052E16; }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+    .lab-preset {
       background: var(--surface-2);
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 9px 15px;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .lab-preset:hover { border-color: var(--accent); }
+    .lab-preset.is-active {
+      background: var(--accent);
+      color: #111111;
+      border-color: var(--accent);
     }
     .spec-pills {
       display: flex;
@@ -667,84 +818,90 @@
       </div>
     </section>
 
-    <!-- Eastern Ink-Bloom Motion Craft Study -->
+    <!-- Shopify OS 2.0 Cart Drawer & Tiered Upsell Micro-Interaction -->
     <section class="sec" id="craft-motion">
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">Motion &amp; Visual Craft Study</div>
-            <h2 class="sec-title">东方水墨极简互动动效 · 0.8s Ink-Bloom Transition</h2>
+            <div class="sec-kicker">Interactive UI &amp; Conversion Lab</div>
+            <h2 class="sec-title">Shopify OS 2.0 Cart Drawer &amp; Tiered Upsell Study</h2>
           </div>
-          <p class="sec-note">Pure front-end SVG turbulence shader + deterministic cubic-bezier motion.</p>
+          <p class="sec-note">Vanilla JS state transitions · Zero third-party runtime dependencies.</p>
         </div>
 
         <div class="motion-card">
-          <div class="ink-stage" id="ink-stage">
-            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Song-style ink bloom preview">
-              <defs>
-                <linearGradient id="pfRiver" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#222E35"/>
-                  <stop offset="55%" stop-color="#2C3A42"/>
-                  <stop offset="100%" stop-color="#5F747D"/>
-                </linearGradient>
-                <linearGradient id="pfWarm" x1="0" y1="0" x2="0.2" y2="1">
-                  <stop offset="0%" stop-color="#E5D4B8"/>
-                  <stop offset="50%" stop-color="#D8C3A5"/>
-                  <stop offset="100%" stop-color="#8C6239"/>
-                </linearGradient>
-                <filter id="pfInkFilter" x="-30%" y="-30%" width="160%" height="160%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="7" result="turb"/>
-                  <feDisplacementMap in="SourceGraphic" in2="turb" scale="75" xChannelSelector="R" yChannelSelector="G" result="disp"/>
-                  <feGaussianBlur in="disp" stdDeviation="3.5"/>
-                </filter>
-                <mask id="pfMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="400">
-                  <rect width="640" height="400" fill="#000"/>
-                  <g filter="url(#pfInkFilter)">
-                    <path id="pf-mask-path" d="" fill="#FFF"/>
-                  </g>
-                </mask>
-              </defs>
+          <div class="cart-lab" id="cart-lab">
+            <div class="cart-lab-head">
+              <span>Slide-Out Bag Preview</span>
+              <span class="cart-save-pill" id="lab-save-pill" style="display:none;">Saving $0</span>
+            </div>
 
-              <!-- Cool Celadon River -->
-              <rect width="640" height="400" fill="url(#pfRiver)"/>
-              <path d="M-10 215 Q130 140 270 195 T540 165 T660 205 L660 400 L-10 400 Z" fill="#1F2A30" opacity="0.72"/>
-              <ellipse cx="320" cy="280" rx="280" ry="26" fill="#96ABB4" opacity="0.18"/>
-              <text x="560" y="72" fill="#DCE5E8" font-size="18" letter-spacing="8" style="writing-mode: vertical-rl; font-family: 'Songti SC', 'STSong', serif;">冷青长河</text>
+            <div class="ship-box">
+              <div class="ship-msg" id="lab-ship-msg">
+                <span id="lab-ship-text">Add $31.00 more to unlock Free Express Shipping</span>
+                <span id="lab-ship-pct">79%</span>
+              </div>
+              <div class="ship-track">
+                <div class="ship-fill" id="lab-ship-fill"></div>
+              </div>
+            </div>
 
-              <!-- Outer Dark Ink Wash Halo -->
-              <g id="pf-halo-g" filter="url(#pfInkFilter)" opacity="0">
-                <path id="pf-halo-path" d="" fill="#141618"/>
-              </g>
+            <div class="cart-item-row">
+              <div class="cart-item-meta">
+                <strong>Core X1 Modular Power Hub</strong>
+                <span>Edition: Matte Black · $119.00 each</span>
+              </div>
+              <div class="qty-stepper" aria-label="Primary item quantity">
+                <button type="button" id="lab-qty-dec" aria-label="Decrease quantity">−</button>
+                <span id="lab-qty-val">1</span>
+                <button type="button" id="lab-qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
 
-              <!-- Warm Song Courtyard -->
-              <g mask="url(#pfMask)">
-                <rect width="640" height="400" fill="url(#pfWarm)"/>
-                <polygon points="-20,0 240,0 470,400 -20,270" fill="rgba(255,248,232,0.24)"/>
-                <rect x="44" y="24" width="552" height="352" fill="none" stroke="rgba(140,98,57,0.34)" stroke-width="1"/>
-                <path d="M640 315 Q520 330 430 290 Q365 262 315 276" stroke="#5C3D22" stroke-opacity="0.55" stroke-width="2.4" fill="none"/>
-                <circle cx="412" cy="264" r="4" fill="#9E3B2E" opacity="0.78"/>
-                <text x="536" y="72" fill="#3B2714" font-size="34" letter-spacing="10" style="writing-mode: vertical-rl; font-family: 'Songti SC', 'STSong', serif;">清欢</text>
-                <text x="478" y="96" fill="#5A3E24" font-size="16" letter-spacing="6" style="writing-mode: vertical-rl; font-family: 'Songti SC', 'STSong', serif;">纸上烟岚散 · 暖阳入宋庭</text>
-              </g>
-            </svg>
+            <div class="upsell-list">
+              <span class="upsell-lbl">Frequently Paired Accessories</span>
+              <button type="button" class="upsell-btn" data-upsell-price="19" data-upsell-save="10">
+                <span class="upsell-left">
+                  <span class="upsell-chk" aria-hidden="true">✓</span>
+                  <span>
+                    <span class="upsell-name">240W Braided E-Marker Cable</span>
+                    <span class="upsell-sub">2m reinforced studio &amp; rig cord</span>
+                  </span>
+                </span>
+                <span class="upsell-price">+$19.00 <s>$29.00</s></span>
+              </button>
+              <button type="button" class="upsell-btn" data-upsell-price="24" data-upsell-save="10">
+                <span class="upsell-left">
+                  <span class="upsell-chk" aria-hidden="true">✓</span>
+                  <span>
+                    <span class="upsell-name">N52 Magnetic Desk &amp; Rig Mount</span>
+                    <span class="upsell-sub">Tool-free quick release plate</span>
+                  </span>
+                </span>
+                <span class="upsell-price">+$24.00 <s>$34.00</s></span>
+              </button>
+            </div>
+
+            <button type="button" class="cart-atc-btn" id="lab-atc-btn">Add Bundle to Bag — $119.00</button>
           </div>
 
           <div>
-            <div class="sec-kicker">Interactive Shader &amp; Motion</div>
-            <h3 style="font-size:24px;margin:0 0 10px;letter-spacing:-0.02em;">Song-Style Capillary Ink-Bloom Study</h3>
+            <div class="sec-kicker">Optimistic Front-End Engineering</div>
+            <h3 style="font-size:24px;margin:0 0 10px;letter-spacing:-0.02em;">Interactive Bundle &amp; Threshold Progress</h3>
             <p style="font-size:14.5px;color:var(--muted);margin:0;">
-              Built for luxury cultural &amp; lifestyle brands requiring tactile Eastern aesthetics at 60fps. Combines multi-octave SVG <code style="color:#E9D5FF;">feTurbulence</code> displacement with a <code style="color:#E9D5FF;">cubic-bezier(0.22, 1, 0.36, 1)</code> organic ink rim to transition seamlessly from cool celadon slate (<code style="color:#E9D5FF;">#2C3A42</code>) into sunlit xuan-paper courtyard tones (<code style="color:#E9D5FF;">#D8C3A5</code>).
+              Built to lift Shopify average order value without heavy script bundles. Live cart math updates the <code style="color:#E9D5FF;">cubic-bezier(0.22, 1, 0.36, 1)</code> shipping progress bar, calculates bundle savings in <code style="color:#E9D5FF;">tabular-nums</code>, and drives optimistic button state feedback before checkout.
             </p>
 
-            <div class="ink-controls">
-              <button type="button" class="ink-trigger" id="ink-play-btn">Trigger 0.8s Ink Bloom</button>
-              <button type="button" class="ink-reset" id="ink-reset-btn">Reset to Celadon River</button>
+            <div class="lab-controls">
+              <button type="button" class="lab-preset is-active" data-preset="below">Below Threshold ($119)</button>
+              <button type="button" class="lab-preset" data-preset="unlocked">Unlocked Tier ($162)</button>
+              <button type="button" class="lab-preset" data-preset="reset">Reset</button>
             </div>
 
             <div class="spec-pills">
-              <span class="tag">60fps SVG Displacement</span>
-              <span class="tag">Zero Heavy Video Assets</span>
-              <span class="tag">Songti Vertical Layout</span>
+              <span class="tag">60fps Cubic-Bezier</span>
+              <span class="tag">Optimistic Cart UI</span>
+              <span class="tag">Zero Third-Party Libs</span>
             </div>
           </div>
         </div>
@@ -796,67 +953,117 @@
 
   <script>
     (function() {
-      var maskPath = document.getElementById('pf-mask-path');
-      var haloPath = document.getElementById('pf-halo-path');
-      var haloG = document.getElementById('pf-halo-g');
-      var playBtn = document.getElementById('ink-play-btn');
-      var resetBtn = document.getElementById('ink-reset-btn');
-      var raf = null;
+      var BASE_PRICE = 119;
+      var SHIP_THRESHOLD = 150;
+      var qty = 1;
+      var busyTimer = null;
 
-      function easeOutInk(x) {
-        return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+      var qtyVal = document.getElementById('lab-qty-val');
+      var qtyDec = document.getElementById('lab-qty-dec');
+      var qtyInc = document.getElementById('lab-qty-inc');
+      var upsellBtns = document.querySelectorAll('[data-upsell-price]');
+      var presetBtns = document.querySelectorAll('[data-preset]');
+      var shipMsg = document.getElementById('lab-ship-msg');
+      var shipText = document.getElementById('lab-ship-text');
+      var shipPct = document.getElementById('lab-ship-pct');
+      var shipFill = document.getElementById('lab-ship-fill');
+      var savePill = document.getElementById('lab-save-pill');
+      var atcBtn = document.getElementById('lab-atc-btn');
+
+      function computeTotals() {
+        var upsellSum = 0;
+        var saveSum = 0;
+        upsellBtns.forEach(function(btn) {
+          if (btn.classList.contains('is-checked')) {
+            upsellSum += Number(btn.dataset.upsellPrice || 0);
+            saveSum += Number(btn.dataset.upsellSave || 0);
+          }
+        });
+        return { total: qty * BASE_PRICE + upsellSum, saved: saveSum };
       }
 
-      function blob(cx, cy, r, phase) {
-        var pts = 28;
-        var d = '';
-        for (var i = 0; i < pts; i++) {
-          var a = (i / pts) * Math.PI * 2;
-          var lobe = Math.sin(a * 3 + phase) * 0.14 + Math.cos(a * 5 - phase) * 0.08;
-          var rx = r * (1 + lobe) * 1.15;
-          var ry = r * (1 + lobe) * 0.85;
-          var x = cx + Math.cos(a) * rx;
-          var y = cy + Math.sin(a) * ry;
-          d += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+      function renderCartLab() {
+        var res = computeTotals();
+        var pct = Math.min(100, Math.round((res.total / SHIP_THRESHOLD) * 100));
+        var unlocked = res.total >= SHIP_THRESHOLD;
+
+        qtyVal.textContent = String(qty);
+        shipFill.style.width = pct + '%';
+        shipFill.classList.toggle('is-unlocked', unlocked);
+        shipMsg.classList.toggle('is-unlocked', unlocked);
+        shipPct.textContent = pct + '%';
+
+        if (unlocked) {
+          shipText.textContent = 'Free Express Shipping Unlocked';
+        } else {
+          shipText.textContent = 'Add $' + (SHIP_THRESHOLD - res.total).toFixed(2) + ' more to unlock Free Express Shipping';
         }
-        return d + ' Z';
-      }
 
-      function renderBloom(progress) {
-        if (progress <= 0) {
-          maskPath.setAttribute('d', '');
-          haloG.setAttribute('opacity', '0');
-          return;
+        if (res.saved > 0) {
+          savePill.style.display = 'inline-block';
+          savePill.textContent = 'Saving $' + res.saved.toFixed(2);
+        } else {
+          savePill.style.display = 'none';
         }
-        var p = easeOutInk(progress);
-        var maxR = 460;
-        var hr = 18 + p * maxR * 1.1;
-        var mr = Math.max(0, p - 0.04) * maxR;
-        haloPath.setAttribute('d', blob(320, 200, hr, p * 1.8));
-        haloG.setAttribute('opacity', progress < 0.78 ? '0.9' : String(Math.max(0, 0.9 * (1 - (progress - 0.78) / 0.22))));
-        maskPath.setAttribute('d', mr > 2 ? blob(320, 200, mr, p * 1.8) : '');
-      }
 
-      function play() {
-        if (raf) cancelAnimationFrame(raf);
-        var start = performance.now();
-        var dur = 800;
-        function step(now) {
-          var prog = Math.min(1, (now - start) / dur);
-          renderBloom(prog);
-          if (prog < 1) raf = requestAnimationFrame(step);
+        if (!atcBtn.classList.contains('is-adding') && !atcBtn.classList.contains('is-added')) {
+          atcBtn.textContent = 'Add Bundle to Bag — $' + res.total.toFixed(2);
         }
-        raf = requestAnimationFrame(step);
+
+        presetBtns.forEach(function(p) {
+          if (p.dataset.preset === 'below') {
+            p.classList.toggle('is-active', !unlocked && qty === 1 && res.saved === 0);
+          } else if (p.dataset.preset === 'unlocked') {
+            p.classList.toggle('is-active', unlocked && res.saved === 20 && qty === 1);
+          } else {
+            p.classList.remove('is-active');
+          }
+        });
       }
 
-      playBtn.addEventListener('click', play);
-      resetBtn.addEventListener('click', function() {
-        if (raf) cancelAnimationFrame(raf);
-        renderBloom(0);
+      qtyDec.addEventListener('click', function() {
+        if (qty > 1) { qty--; renderCartLab(); }
+      });
+      qtyInc.addEventListener('click', function() {
+        if (qty < 9) { qty++; renderCartLab(); }
       });
 
-      // Show mid-bloom freeze frame on initial load so both cool celadon & warm courtyard are visible
-      renderBloom(0.11);
+      upsellBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('is-checked');
+          renderCartLab();
+        });
+      });
+
+      presetBtns.forEach(function(p) {
+        p.addEventListener('click', function() {
+          var mode = p.dataset.preset;
+          qty = 1;
+          upsellBtns.forEach(function(btn) {
+            btn.classList.toggle('is-checked', mode === 'unlocked');
+          });
+          renderCartLab();
+        });
+      });
+
+      atcBtn.addEventListener('click', function() {
+        if (busyTimer) clearTimeout(busyTimer);
+        var res = computeTotals();
+        atcBtn.classList.remove('is-added');
+        atcBtn.classList.add('is-adding');
+        atcBtn.textContent = 'Adding…';
+        busyTimer = setTimeout(function() {
+          atcBtn.classList.remove('is-adding');
+          atcBtn.classList.add('is-added');
+          atcBtn.textContent = 'Added · $' + res.total.toFixed(2) + ' ✓';
+          busyTimer = setTimeout(function() {
+            atcBtn.classList.remove('is-added');
+            renderCartLab();
+          }, 1500);
+        }, 380);
+      });
+
+      renderCartLab();
     })();
   </script>
 </body>
